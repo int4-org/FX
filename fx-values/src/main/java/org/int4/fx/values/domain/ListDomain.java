@@ -202,7 +202,7 @@ public final class ListDomain<T> implements Domain<T> {
     }
 
     @Override
-    public Domain<T> get() {
+    public Domain<T> getDomain() {
       return domain;
     }
 

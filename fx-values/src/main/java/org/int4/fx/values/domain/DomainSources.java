@@ -73,7 +73,7 @@ public final class DomainSources {
     }
 
     @Override
-    public Domain<T> get() {
+    public Domain<T> getDomain() {
       return domain;
     }
 
@@ -95,7 +95,7 @@ public final class DomainSources {
     }
 
     @Override
-    public Domain<T> get() {
+    public Domain<T> getDomain() {
       return domain;
     }
 

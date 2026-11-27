@@ -11,7 +11,7 @@ import javafx.util.Subscription;
  * A {@code Domain} is an immutable snapshot of a set of allowed values; a
  * {@code DomainSource} is the handle that produces such snapshots and announces
  * when a new one becomes available. The current snapshot is returned by
- * {@link #get()}, and every change is published as a {@link DomainTransition}
+ * {@link #getDomain()}, and every change is published as a {@link DomainTransition}
  * to subscribers registered with {@link #transitions(Consumer)}.
  * <p>
  * A transition both describes the new domain and how it was produced, through
@@ -29,13 +29,13 @@ import javafx.util.Subscription;
  * <p>
  * <b>Invariants</b>
  * <ul>
- *   <li>{@link #get()} never returns {@code null}.</li>
+ *   <li>{@link #getDomain()} never returns {@code null}.</li>
  *   <li>A transition always represents a change: the successor is never the same
  *       instance as the previous domain, and implementations do not publish
  *       transitions for changes that leave the domain instance unchanged.</li>
  *   <li>{@link #transitions(Consumer)} does not replay the current domain; it
  *       only delivers transitions caused by later changes. Consumers that need
- *       the current state should read {@link #get()} as well.</li>
+ *       the current state should read {@link #getDomain()} as well.</li>
  *   <li>Transitions are delivered synchronously, before the operation that
  *       caused them returns.</li>
  *   <li>Subscribing or unsubscribing during a notification does not affect the
@@ -57,7 +57,7 @@ public interface DomainSource<T> {
    *
    * @return the current domain, never {@code null}
    */
-  Domain<T> get();
+  Domain<T> getDomain();
 
   /**
    * Subscribes to changes of this source's domain.

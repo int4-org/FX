@@ -37,7 +37,7 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
     this.applicable = applicable;
     this.rawValue = rawValue;
 
-    Domain<T> initialDomain = source.get();
+    Domain<T> initialDomain = source.getDomain();
     RawValue<T> newRawValue = evaluateValue(initialDomain, initialValue);
 
     UpdatableValue.set(
@@ -72,7 +72,7 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
     this.source = source;
     this.sourceSubscription = source.transitions(this::onTransition);
 
-    updateDomain(source.get());
+    updateDomain(source.getDomain());
   }
 
   @Override

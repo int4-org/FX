@@ -19,7 +19,7 @@ class DomainSourcesTest {
 
     source.transitions(transitions::add);
 
-    assertThat(source.get()).isSameAs(domain);
+    assertThat(source.getDomain()).isSameAs(domain);
     assertThat(transitions).isEmpty();
   }
 
@@ -27,7 +27,7 @@ class DomainSourcesTest {
   void inapplicableShouldProvideTheInapplicableDomain() {
     DomainSource<String> source = DomainSources.inapplicable();
 
-    assertThat(source.get()).isSameAs(Domain.inapplicable());
+    assertThat(source.getDomain()).isSameAs(Domain.inapplicable());
   }
 
   @Test
@@ -40,7 +40,7 @@ class DomainSourcesTest {
     source.transitions(transitions::add);
     source.set(second);
 
-    assertThat(source.get()).isSameAs(second);
+    assertThat(source.getDomain()).isSameAs(second);
     assertThat(transitions).hasSize(1);
     assertThat(transitions.get(0).previous()).isSameAs(first);
     assertThat(transitions.get(0).successor()).isSameAs(second);
@@ -56,7 +56,7 @@ class DomainSourcesTest {
     source.transitions(transitions::add);
     source.set(domain);
 
-    assertThat(source.get()).isSameAs(domain);
+    assertThat(source.getDomain()).isSameAs(domain);
     assertThat(transitions).isEmpty();
   }
 

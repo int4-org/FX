@@ -68,7 +68,7 @@ public final class DomainListBridge<T> extends ObservableListBase<T> {
   public static <T> DomainListBridge<T> link(DomainSource<T> source) {
     Objects.requireNonNull(source, "source");
 
-    DomainListBridge<T> bridge = new DomainListBridge<>(source.get());
+    DomainListBridge<T> bridge = new DomainListBridge<>(source.getDomain());
 
     bridge.subscription = source.transitions(bridge::apply);
 

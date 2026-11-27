@@ -198,7 +198,7 @@ class DomainListBridgeTest {
     }
 
     @Override
-    public Domain<String> get() {
+    public Domain<String> getDomain() {
       return Domain.from(items);
     }
 

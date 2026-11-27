@@ -10,7 +10,7 @@ import javafx.util.Subscription;
  * A list editor edits the items of a list-backed domain. Each edit advances the
  * domain and is published as a {@link org.int4.fx.values.domain.DomainSource.DomainTransition},
  * which makes the editor a {@link DomainSource}: the current domain is available
- * through {@link #get()} and changes can be observed through
+ * through {@link #getDomain()} and changes can be observed through
  * {@link #transitions(Consumer)}.
  * <p>
  * Multiple edits can be grouped with {@link #batch(Runnable)}, so subscribers
