@@ -14,4 +14,6 @@ module org.int4.fx.values {
 
   exports org.int4.fx.values.domain;
   exports org.int4.fx.values.model;
+  exports org.int4.fx.values.observable;
+  exports org.int4.fx.values.internal to org.int4.fx.builders;
 }

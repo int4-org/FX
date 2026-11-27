@@ -14,10 +14,10 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 
 import org.int4.fx.builders.common.AbstractControlBuilder;
-import org.int4.fx.builders.internal.DomainListBridge;
 import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.core.util.RawValue;
 import org.int4.fx.values.domain.IndexedView;
+import org.int4.fx.values.internal.DomainListBridge;
 import org.int4.fx.values.model.WritableModel;
 
 /**

@@ -1,4 +1,4 @@
-package org.int4.fx.builders.internal;
+package org.int4.fx.values.internal;
 
 import java.util.List;
 import java.util.Objects;
@@ -16,6 +16,9 @@ import org.int4.fx.values.domain.IndexedView;
 
 /**
  * A read-only {@link ObservableList} that mirrors the items of a domain.
+ * <p>
+ * This is an internal adapter; applications should use
+ * {@link org.int4.fx.values.observable.DomainLists} instead.
  * <p>
  * Item access delegates to the current domain's {@link IndexedView}, so the
  * items are not copied. Domain changes are published to listeners as list
@@ -62,7 +65,7 @@ public final class DomainListBridge<T> extends ObservableListBase<T> {
    * @return a list following the source, never {@code null}
    * @throws NullPointerException if {@code source} is {@code null}
    */
-  static <T> DomainListBridge<T> link(DomainSource<T> source) {
+  public static <T> DomainListBridge<T> link(DomainSource<T> source) {
     Objects.requireNonNull(source, "source");
 
     DomainListBridge<T> bridge = new DomainListBridge<>(source.get());

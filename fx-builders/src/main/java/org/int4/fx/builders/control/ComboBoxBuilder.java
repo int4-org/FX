@@ -13,10 +13,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ComboBoxBase;
 import javafx.scene.control.ListCell;
 
-import org.int4.fx.core.util.RawValue;
-import org.int4.fx.values.model.WritableModel;
-import org.int4.fx.builders.internal.DomainListBridge;
 import org.int4.fx.builders.internal.ModelLinker;
+import org.int4.fx.core.util.RawValue;
+import org.int4.fx.values.internal.DomainListBridge;
+import org.int4.fx.values.model.WritableModel;
 
 /**
  * Abstract base builder for {@link ComboBox} instances.

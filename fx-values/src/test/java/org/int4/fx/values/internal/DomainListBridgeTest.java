@@ -1,4 +1,4 @@
-package org.int4.fx.builders.internal;
+package org.int4.fx.values.internal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -175,8 +175,8 @@ class DomainListBridgeTest {
   }
 
   /**
-   * An editor that can produce edits the {@code ListDomain} editor does not
-   * support yet.
+   * An editor that can produce an {@code Edit.Replaced} edit, which the
+   * {@code ListDomain} editor cannot.
    */
   private static final class FakeEditor implements ListEditor<String> {
     private final List<String> items = new ArrayList<>();
