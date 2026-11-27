@@ -187,6 +187,44 @@ class ListDomainTest {
   }
 
   @Test
+  void editorShouldReplaceElementAtIndex() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.set(1, "x")).isEqualTo("b");
+    assertThat(asList(editor)).containsExactly("a", "x", "c");
+
+    assertThat(transitions).hasSize(1);
+    assertThat(items(transitions.get(0).previous())).containsExactly("a", "b", "c");
+    assertThat(items(transitions.get(0).successor())).containsExactly("a", "x", "c");
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(1, "b", "x")
+    )));
+  }
+
+  @Test
+  void setShouldNotPublishATransitionForAnEqualElement() {
+    ListEditor<String> editor = ListDomain.of("a", "b").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.set(0, "a")).isEqualTo("a");
+    assertThat(transitions).isEmpty();
+    assertThat(asList(editor)).containsExactly("a", "b");
+  }
+
+  @Test
+  void setShouldSupportNullElements() {
+    ListEditor<String> editor = ListDomain.of("a", "b").nullable().editor();
+
+    assertThat(editor.set(0, null)).isEqualTo("a");
+    assertThat(asList(editor)).containsExactly(null, "b");
+  }
+
+  @Test
   void editorShouldSupportNullElements() {
     ListDomain<String> domain = ListDomain.of("a", null, "b").nullable();
     ListEditor<String> editor = domain.editor();
@@ -300,6 +338,30 @@ class ListDomainTest {
       new IndexedChange.Insert<>(1, List.of("x"))
     )));
     assertThat(asList(editor)).containsExactly("b", "x", "c", "d");
+  }
+
+  @Test
+  void setShouldParticipateInABatch() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.batch(() -> {
+      editor.set(0, "x");
+      editor.set(2, "z");
+      editor.remove(1);
+    });
+
+    assertThat(transitions).hasSize(1);
+    assertThat(items(transitions.get(0).previous())).containsExactly("a", "b", "c");
+    assertThat(items(transitions.get(0).successor())).containsExactly("x", "z");
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(0, "a", "x"),
+      new IndexedChange.Set<>(2, "c", "z"),
+      new IndexedChange.Remove<>(1, List.of("b"))
+    )));
+    assertThat(asList(editor)).containsExactly("x", "z");
   }
 
   @Test
@@ -487,6 +549,8 @@ class ListDomainTest {
 
     assertThatThrownBy(() -> editor.get(-1)).isInstanceOf(IndexOutOfBoundsException.class);
     assertThatThrownBy(() -> editor.get(1)).isInstanceOf(IndexOutOfBoundsException.class);
+    assertThatThrownBy(() -> editor.set(-1, "x")).isInstanceOf(IndexOutOfBoundsException.class);
+    assertThatThrownBy(() -> editor.set(1, "x")).isInstanceOf(IndexOutOfBoundsException.class);
     assertThatThrownBy(() -> editor.add(-1, "x")).isInstanceOf(IndexOutOfBoundsException.class);
     assertThatThrownBy(() -> editor.add(2, "x")).isInstanceOf(IndexOutOfBoundsException.class);
     assertThatThrownBy(() -> editor.remove(-1)).isInstanceOf(IndexOutOfBoundsException.class);

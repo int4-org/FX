@@ -118,6 +118,19 @@ public interface ListEditor<T> extends Editor<T>, DomainSource<T> {
   T get(long index);
 
   /**
+   * Replaces the element at the given index.
+   * <p>
+   * Setting an element equal to the one already present has no effect and does
+   * not publish a transition.
+   *
+   * @param index the index of the element to replace
+   * @param element the replacement element, can be {@code null} if the domain allows null
+   * @return the previous element, can be {@code null}
+   * @throws IndexOutOfBoundsException if {@code index} is negative or not less than {@link #size()}
+   */
+  T set(long index, T element);
+
+  /**
    * Inserts an element at the given index.
    *
    * @param index the insertion index, from {@code 0} to {@link #size()} inclusive

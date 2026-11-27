@@ -36,9 +36,13 @@ class DomainListsTest {
 
     assertThat(items).containsExactly("a", "b", "c");
 
+    editor.set(0, "x");
+
+    assertThat(items).containsExactly("x", "b", "c");
+
     editor.remove(1);
 
-    assertThat(items).containsExactly("a", "c");
+    assertThat(items).containsExactly("x", "c");
   }
 
   @Test

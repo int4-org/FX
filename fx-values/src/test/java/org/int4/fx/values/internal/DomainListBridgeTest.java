@@ -10,7 +10,6 @@ import javafx.util.Subscription;
 import org.int4.fx.values.domain.DomainSource;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.Edit;
-import org.int4.fx.values.domain.Edit.IndexedChange;
 import org.int4.fx.values.domain.ListEditor;
 import org.junit.jupiter.api.Test;
 
@@ -116,7 +115,7 @@ class DomainListBridgeTest {
 
   @Test
   void shouldApplySetChanges() {
-    FakeEditor editor = new FakeEditor("A", "B");
+    ListEditor<String> editor = editorOf("A", "B");
     DomainListBridge<String> bridge = DomainListBridge.link(editor);
     List<String> events = recordChanges(bridge);
 
@@ -198,12 +197,6 @@ class DomainListBridgeTest {
       publish(new Edit.Replaced<>());
     }
 
-    void set(long index, String value) {
-      String previous = items.set((int)index, value);
-
-      publish(new Edit.Indexed<>(List.of(new IndexedChange.Set<>(index, previous, value))));
-    }
-
     @Override
     public Domain<String> get() {
       return Domain.from(items);
@@ -217,6 +210,11 @@ class DomainListBridgeTest {
     @Override
     public String get(long index) {
       return items.get((int)index);
+    }
+
+    @Override
+    public String set(long index, String value) {
+      return items.set((int)index, value);
     }
 
     @Override

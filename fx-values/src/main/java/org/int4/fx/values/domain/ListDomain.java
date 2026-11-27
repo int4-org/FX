@@ -219,6 +219,31 @@ public final class ListDomain<T> implements Domain<T> {
     }
 
     @Override
+    public T set(long index, T element) {
+      Objects.checkIndex(index, items.size());
+
+      T previous = items.get((int)index);
+
+      if(Objects.equals(previous, element)) {
+        return previous;
+      }
+
+      items.set((int)index, element);
+
+      if(batchDepth > 0) {
+        batchChanges.add(new IndexedChange.Set<>(index, previous, element));
+
+        return previous;
+      }
+
+      update(new Edit.Indexed<>(List.of(
+        new IndexedChange.Set<>(index, previous, element)
+      )));
+
+      return previous;
+    }
+
+    @Override
     public void add(long index, T element) {
       Objects.checkIndex(index, items.size() + 1);
 
