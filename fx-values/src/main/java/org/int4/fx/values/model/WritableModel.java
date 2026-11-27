@@ -1,5 +1,6 @@
 package org.int4.fx.values.model;
 
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import javafx.beans.value.ObservableValue;
@@ -12,6 +13,10 @@ import org.int4.fx.values.domain.DomainSource;
  * A {@code WritableModel} extends {@link ObservableModel} with support for
  * validation and value mutation, while exposing a read-only view of its
  * associated {@link Domain}.
+ * <p>
+ * A writable model is also a {@link DomainSource}: {@link #domain()} exposes
+ * the current domain as state, and {@link DomainSource#transitions(Consumer)}
+ * reports domain changes.
  * <p>
  * Use {@link Model} when the model must also be able to replace the domain
  * source it follows.
@@ -27,30 +32,19 @@ import org.int4.fx.values.domain.DomainSource;
  *
  * @param <T> the internal value type stored by this model
  */
-public interface WritableModel<T> extends ObservableModel<T> {
+public interface WritableModel<T> extends ObservableModel<T>, DomainSource<T> {
 
   /**
-   * Returns the domain that constrains values for this model.
-   *
-   * @return the current domain, never {@code null}
-   */
-  default Domain<T> getDomain() {
-    return transitions().getValue().successor();
-  }
-
-  /**
-   * The observable domain transitions of this model.
+   * The current domain of this model.
    * <p>
-   * The value is published atomically with the model's value, validity and
-   * applicability, so observers always see a consistent snapshot. The initial
-   * value is a transition from {@code null} to the model's initial domain with
-   * an {@link org.int4.fx.values.domain.Edit.Replaced} edit.
-   * <p>
-   * Changes to the domain may affect the validity of the current value.
+   * The domain is published atomically with the model's value, validity and
+   * applicability, so observers always see a consistent snapshot. Changes to
+   * the domain may affect the validity of the current value; use
+   * {@link #transitions(Consumer)} to observe the changes themselves.
    *
-   * @return an observable value containing the last domain transition, never {@code null}
+   * @return an observable value containing the current domain, never {@code null}
    */
-  ObservableValue<DomainSource.DomainTransition<T>> transitions();
+  ObservableValue<Domain<T>> domain();
 
   /**
    * Returns {@code true} if this model is currently invalid.

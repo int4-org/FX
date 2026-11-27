@@ -46,6 +46,18 @@ class DomainListsTest {
   }
 
   @Test
+  void observableShouldFollowAModel() {
+    ChoiceModel<String> model = ChoiceModel.of("A", Domain.of("A", "B"));
+    ObservableList<String> items = DomainLists.observable(model);
+
+    assertThat(items).containsExactly("A", "B");
+
+    model.setDomain(Domain.of("B", "C"));
+
+    assertThat(items).containsExactly("B", "C");
+  }
+
+  @Test
   void observableShouldBeReadOnly() {
     ObservableList<String> items = DomainLists.observable(Domain.of("a"));
 

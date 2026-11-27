@@ -156,6 +156,12 @@ successor along with the edit that produced it. Following one lets a model track
 evolving state -- such as an editable list -- without being rebuilt on every
 change, which is what makes large, frequently edited lists practical.
 
+Models are themselves `DomainSource`s. `getDomain()` returns the current domain,
+`domain()` exposes it as an observable updated atomically with the model's value,
+validity and applicability, and `transitions(...)` reports domain changes as they
+happen. A model can therefore be passed anywhere a `DomainSource` is expected,
+including `setSource(...)` and `DomainLists.observable(...)`.
+
 ### List-backed domains and editors
 
 A `ListDomain` -- returned by `Domain.of(...)` or `Domain.from(List)` -- provides
@@ -177,13 +183,15 @@ Scene scene = Scenes.create(FX.vbox().nodes(
 ```
 
 Edits made through the editor -- `employees.add("Diana")`, `employees.remove(0)` --
-are reflected in both controls. The list is copy-on-write, so each new domain
-shares its items with the previous one, and a control's item list refers to the
-domain's own list rather than a copy. A model's domain can also be replaced at
-runtime: `setDomain(...)` binds it to a fixed domain, while `setSource(...)` binds
-it to any `DomainSource`, such as an editor or a shared
-`DomainSources.mutable(...)` handle. That makes it straightforward to show, hide
-or swap a section of the UI as other state changes.
+are reflected in both controls. `DomainLists.observable(employees)` -- or
+`DomainLists.observable(selection)` for a model -- provides the same read-only,
+live item list for any control or API that accepts an `ObservableList`. The list
+is copy-on-write, so each new domain shares its items with the previous one, and a
+control's item list refers to the domain's own list rather than a copy. A model's
+domain can also be replaced at runtime: `setDomain(...)` binds it to a fixed
+domain, while `setSource(...)` binds it to any `DomainSource`, such as an editor,
+another model, or a shared `DomainSources.mutable(...)` handle. That makes it
+straightforward to show, hide or swap a section of the UI as other state changes.
 
 > This example can be found in the fx-samples module as ListDomainSampleApplication.java.
 

@@ -104,7 +104,7 @@ public class WritableModelBaseTest {
     ListModel model = new ListModel(List.of("a"), Domain.any());
     List<RawValue<List<String>>> observed = new ArrayList<>();
 
-    Observe.values(model.transitions(), model.rawValue()).subscribe((transition, rawValue) -> observed.add(rawValue));
+    Observe.values(model.domain(), model.rawValue()).subscribe((domain, rawValue) -> observed.add(rawValue));
 
     observed.clear();
 
@@ -120,7 +120,7 @@ public class WritableModelBaseTest {
     ListModel model = new ListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
     List<Domain<List<String>>> observed = new ArrayList<>();
 
-    Observe.values(model.transitions(), model.rawValue()).subscribe((transition, rawValue) -> observed.add(transition.successor()));
+    Observe.values(model.domain(), model.rawValue()).subscribe((domain, rawValue) -> observed.add(domain));
 
     observed.clear();
 
@@ -186,13 +186,41 @@ public class WritableModelBaseTest {
     ListModel model = new ListModel(List.of("a"), DomainSources.of(domain));
     List<DomainTransition<List<String>>> observed = new ArrayList<>();
 
-    Observe.values(model.transitions(), model.rawValue()).subscribe((transition, rawValue) -> observed.add(transition));
-
-    observed.clear();
+    model.transitions(observed::add);
 
     model.setSource(DomainSources.of(domain));
 
     assertThat(observed).isEmpty();
+  }
+
+  @Test
+  void transitionSubscribersShouldObserveUpdatedState() {
+    ListModel model = new ListModel(List.of("a"), Domain.of(List.of("a")));
+    Domain<List<String>> next = Domain.of(List.of("b"));
+    List<Domain<List<String>>> observed = new ArrayList<>();
+
+    model.transitions(transition -> observed.add(model.getDomain()));
+
+    model.setDomain(next);
+
+    assertThat(observed).containsExactly(next);
+  }
+
+  @Test
+  void transitionSubscriptionsShouldChainDomains() {
+    Domain<List<String>> first = Domain.of(List.of("a"));
+    Domain<List<String>> second = Domain.of(List.of("b"));
+    ListModel model = new ListModel(List.of("a"), first);
+    List<DomainTransition<List<String>>> observed = new ArrayList<>();
+
+    model.transitions(observed::add);
+
+    model.setDomain(first);   // same instance, should not publish a transition
+    model.setDomain(second);
+
+    assertThat(observed).hasSize(1);
+    assertThat(observed.get(0).previous()).isSameAs(first);
+    assertThat(observed.get(0).successor()).isSameAs(second);
   }
 
   @Test

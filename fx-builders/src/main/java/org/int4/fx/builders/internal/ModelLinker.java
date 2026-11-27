@@ -251,42 +251,27 @@ public final class ModelLinker<N extends Node, T> {
       };
     });
 
-    addSubscriber(() -> Observe.values(model.transitions(), model.rawValue()).subscribe((t, rv) -> {
-      if(t.successor() != lastDomain) {
-        boolean reset = lastDomain == null;  // initial connect or reconnect
+    addSubscriber(() -> {
+      Subscription transitions = model.transitions(this::modelTransitioned);
 
-        lastDomain = t.successor();
+      lastDomain = model.getDomain();
 
-        if(onTransition != null) {
+      if(onTransition != null) {
 
-          /*
-           * On (re)connect the last delivered transition is unknown to the
-           * control, so a full replace is delivered instead of a stale edit:
-           */
+        /*
+         * On (re)connect the last delivered transition is unknown to the
+         * control, so a full replace is delivered instead of a stale edit:
+         */
 
-          DomainTransition<T> delivered = reset
-            ? new DomainTransition<>(null, t.successor(), new Edit.Replaced<>())
-            : t;
-
-          doOriginatedChange(Origin.MODEL, () -> onTransition.accept(delivered));
-        }
+        doOriginatedChange(Origin.MODEL, () ->
+          onTransition.accept(new DomainTransition<>(null, lastDomain, new Edit.Replaced<>()))
+        );
       }
 
-      if(changeOrigin != Origin.CONTROL) {
-        // should not propagate any model changes when control is dirty or model is not applicable
-        if(model.isApplicable()) {
-          if(!isDirty()) {
-            doOriginatedChange(Origin.MODEL, () -> setter.accept(rv));
-          }
+      return transitions::unsubscribe;
+    });
 
-          refreshValidationState(rv);  // should still make control reflect validity of its value as domain may have changed
-        }
-        else {
-          disconnect();
-        }
-      }
-    }));
-
+    addSubscriber(() -> Observe.values(model.domain(), model.rawValue()).subscribe(this::modelStateChanged));
     addSubscriber(() -> node.focusedProperty().subscribe((ov, focused) -> focusChanged(focused)));
 
     /*
@@ -508,6 +493,32 @@ public final class ModelLinker<N extends Node, T> {
 
     controlInput = null;
     incompatibleReason = null;
+  }
+
+  private void modelTransitioned(DomainTransition<T> transition) {
+    if(transition.successor() != lastDomain) {
+      lastDomain = transition.successor();
+
+      if(onTransition != null) {
+        doOriginatedChange(Origin.MODEL, () -> onTransition.accept(transition));
+      }
+    }
+  }
+
+  private void modelStateChanged(@SuppressWarnings("unused") Domain<T> domain, RawValue<T> rv) {
+    if(changeOrigin != Origin.CONTROL) {
+      // should not propagate any model changes when control is dirty or model is not applicable
+      if(model.isApplicable()) {
+        if(!isDirty()) {
+          doOriginatedChange(Origin.MODEL, () -> setter.accept(rv));
+        }
+
+        refreshValidationState(rv);  // should still make control reflect validity of its value as domain may have changed
+      }
+      else {
+        disconnect();
+      }
+    }
   }
 
   private void refreshValidationState(RawValue<T> rawValue) {

@@ -1,6 +1,9 @@
 package org.int4.fx.values.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import javafx.beans.value.ObservableValue;
@@ -11,15 +14,16 @@ import org.int4.fx.core.util.Template;
 import org.int4.fx.core.util.UpdatableValue;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.DomainSource;
-import org.int4.fx.values.domain.DomainSource.DomainTransition;
 import org.int4.fx.values.domain.Edit;
 import org.int4.fx.values.domain.Membership;
 
 abstract class WritableModelBase<T> extends ObservableModelBase<T> implements WritableModel<T> {
-  private final UpdatableValue<DomainTransition<T>> transition = UpdatableValue.of();
+  private final UpdatableValue<Domain<T>> domain = UpdatableValue.of();
   private final UpdatableValue<Boolean> valid = UpdatableValue.of();
   private final UpdatableValue<Boolean> applicable;
   private final UpdatableValue<RawValue<T>> rawValue;
+
+  private final List<Consumer<DomainTransition<T>>> transitionSubscribers = new ArrayList<>();
 
   private DomainSource<T> source;
   private Subscription sourceSubscription = Subscription.EMPTY;
@@ -41,7 +45,7 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
     RawValue<T> newRawValue = evaluateValue(initialDomain, initialValue);
 
     UpdatableValue.set(
-      transition, new DomainTransition<>(null, initialDomain, new Edit.Replaced<>()),
+      domain, initialDomain,
       applicable, !initialDomain.equals(Domain.inapplicable()),
       valid, determineValidity(initialDomain, newRawValue),
       rawValue, newRawValue
@@ -56,8 +60,22 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
   }
 
   @Override
-  public final ObservableValue<DomainTransition<T>> transitions() {
-    return transition.asObservableValue();
+  public final ObservableValue<Domain<T>> domain() {
+    return domain.asObservableValue();
+  }
+
+  @Override
+  public final Domain<T> getDomain() {
+    return domain.getValue();
+  }
+
+  @Override
+  public final Subscription transitions(Consumer<DomainTransition<T>> consumer) {
+    Objects.requireNonNull(consumer, "consumer");
+
+    transitionSubscribers.add(consumer);
+
+    return () -> transitionSubscribers.remove(consumer);
   }
 
   final void bindSource(DomainSource<T> source) {
@@ -99,7 +117,7 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
   final void updateDomain(Domain<T> domain) {
     Objects.requireNonNull(domain, "domain");
 
-    Domain<T> previous = getDomain();
+    Domain<T> previous = this.domain.getValue();
 
     if(domain == previous) {
       return;  // no change
@@ -107,24 +125,46 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
 
     RawValue<T> newRawValue = reevaluate(domain);
 
-    UpdatableValue.set(
-      transition, new DomainTransition<>(previous, domain, new Edit.Replaced<>()),
-      applicable, !domain.equals(Domain.inapplicable()),
-      valid, determineValidity(domain, newRawValue),
-      rawValue, newRawValue
-    );
+    UpdatableValue.batch(() -> {
+      UpdatableValue.set(
+        this.domain, domain,
+        applicable, !domain.equals(Domain.inapplicable()),
+        valid, determineValidity(domain, newRawValue),
+        rawValue, newRawValue
+      );
+
+      publishTransition(new DomainTransition<>(previous, domain, new Edit.Replaced<>()));
+    });
   }
 
   private void onTransition(DomainTransition<T> transition) {
-    Domain<T> domain = transition.successor();
-    RawValue<T> newRawValue = reevaluate(domain);
+    Domain<T> previous = domain.getValue();
+    Domain<T> successor = transition.successor();
 
-    UpdatableValue.set(
-      this.transition, transition,
-      applicable, !domain.equals(Domain.inapplicable()),
-      valid, determineValidity(domain, newRawValue),
-      rawValue, newRawValue
-    );
+    if(successor == previous) {
+      return;
+    }
+
+    RawValue<T> newRawValue = reevaluate(successor);
+
+    UpdatableValue.batch(() -> {
+      UpdatableValue.set(
+        domain, successor,
+        applicable, !successor.equals(Domain.inapplicable()),
+        valid, determineValidity(successor, newRawValue),
+        rawValue, newRawValue
+      );
+
+      publishTransition(new DomainTransition<>(previous, successor, transition.edit()));
+    });
+  }
+
+  private void publishTransition(DomainTransition<T> transition) {
+    if(!transitionSubscribers.isEmpty()) {
+      for(Consumer<DomainTransition<T>> subscriber : List.copyOf(transitionSubscribers)) {
+        subscriber.accept(transition);
+      }
+    }
   }
 
   private void publish(RawValue<T> newRawValue) {
