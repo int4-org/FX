@@ -115,7 +115,12 @@ public final class DomainSources {
         DomainTransition<T> transition = new DomainTransition<>(previous, domain, new Edit.Replaced<>());
 
         for(Consumer<DomainTransition<T>> subscriber : List.copyOf(subscribers)) {
-          subscriber.accept(transition);
+          try {
+            subscriber.accept(transition);
+          }
+          catch(Throwable t) {
+            SubscriberSupport.report(t);
+          }
         }
       }
     }

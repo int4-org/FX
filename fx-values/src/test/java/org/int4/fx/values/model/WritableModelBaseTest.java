@@ -20,12 +20,12 @@ public class WritableModelBaseTest {
 
   private static final Template TEMPLATE = Template.of("test");
 
-  static class ListModel extends ModelBase<List<String>> {
-    ListModel(List<String> initialValue, Domain<List<String>> initialDomain) {
+  static class TestListModel extends ModelBase<List<String>> {
+    TestListModel(List<String> initialValue, Domain<List<String>> initialDomain) {
       this(initialValue, DomainSources.mutable(initialDomain));
     }
 
-    ListModel(List<String> initialValue, DomainSource<List<String>> source) {
+    TestListModel(List<String> initialValue, DomainSource<List<String>> source) {
       super(initialValue, source);
     }
 
@@ -38,7 +38,7 @@ public class WritableModelBaseTest {
   @Test
   void shouldMakeValueImmutableInConstructor() {
     List<String> mutableList = new ArrayList<>(List.of("a", "b"));
-    ListModel model = new ListModel(mutableList, Domain.any());
+    TestListModel model = new TestListModel(mutableList, Domain.any());
 
     List<String> storedValue = model.getRawValue().orElseThrow();
 
@@ -52,7 +52,7 @@ public class WritableModelBaseTest {
 
   @Test
   void shouldMakeValueImmutableInSetValue() {
-    ListModel model = new ListModel(List.of(), Domain.any());
+    TestListModel model = new TestListModel(List.of(), Domain.any());
     List<String> mutableList = new ArrayList<>(List.of("a", "b"));
 
     model.setValue(mutableList);
@@ -69,7 +69,7 @@ public class WritableModelBaseTest {
 
   @Test
   void shouldMakeValueImmutableInTrySet() {
-    ListModel model = new ListModel(List.of(), Domain.any());
+    TestListModel model = new TestListModel(List.of(), Domain.any());
     List<String> mutableList = new ArrayList<>(List.of("a", "b"));
 
     model.trySet(mutableList, Function.identity(), TEMPLATE);
@@ -87,7 +87,7 @@ public class WritableModelBaseTest {
   @Test
   void shouldMakeValueImmutableInConstructorWithInapplicableDomain() {
     List<String> mutableList = new ArrayList<>(List.of("a", "b"));
-    ListModel model = new ListModel(mutableList, Domain.inapplicable());
+    TestListModel model = new TestListModel(mutableList, Domain.inapplicable());
 
     List<String> storedValue = model.getRawValue().orElseThrow();
 
@@ -101,7 +101,7 @@ public class WritableModelBaseTest {
 
   @Test
   void domainChangesShouldBePublishedAtomically() {
-    ListModel model = new ListModel(List.of("a"), Domain.any());
+    TestListModel model = new TestListModel(List.of("a"), Domain.any());
     List<RawValue<List<String>>> observed = new ArrayList<>();
 
     Observe.values(model.domain(), model.rawValue()).subscribe((domain, rawValue) -> observed.add(rawValue));
@@ -117,7 +117,7 @@ public class WritableModelBaseTest {
 
   @Test
   void valueChangesShouldBePublishedAtomically() {
-    ListModel model = new ListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
+    TestListModel model = new TestListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
     List<Domain<List<String>>> observed = new ArrayList<>();
 
     Observe.values(model.domain(), model.rawValue()).subscribe((domain, rawValue) -> observed.add(domain));
@@ -132,7 +132,7 @@ public class WritableModelBaseTest {
 
   @Test
   void setDomainShouldReplaceTheDomain() {
-    ListModel model = new ListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
+    TestListModel model = new TestListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
     Domain<List<String>> next = Domain.of(List.of("b"));
 
     model.setDomain(next);
@@ -144,7 +144,7 @@ public class WritableModelBaseTest {
   @Test
   void setDomainShouldDetachFromThePreviousSource() {
     DomainSources.Mutable<List<String>> original = DomainSources.mutable(Domain.any());
-    ListModel model = new ListModel(List.of("a"), original);
+    TestListModel model = new TestListModel(List.of("a"), original);
     Domain<List<String>> replacement = Domain.of(List.of("a"));
 
     model.setDomain(replacement);
@@ -157,7 +157,7 @@ public class WritableModelBaseTest {
   @Test
   void setSourceShouldFollowTheNewSource() {
     Domain<List<String>> initial = Domain.of(List.of("a"));
-    ListModel model = new ListModel(List.of("a"), initial);
+    TestListModel model = new TestListModel(List.of("a"), initial);
     DomainSources.Mutable<List<String>> replacement = DomainSources.mutable(Domain.any());
     Domain<List<String>> next = Domain.of(List.of("b"));
 
@@ -171,7 +171,7 @@ public class WritableModelBaseTest {
   @Test
   void setSourceShouldStopFollowingThePreviousSource() {
     DomainSources.Mutable<List<String>> original = DomainSources.mutable(Domain.any());
-    ListModel model = new ListModel(List.of("a"), original);
+    TestListModel model = new TestListModel(List.of("a"), original);
     Domain<List<String>> replacement = Domain.of(List.of("a"));
 
     model.setSource(DomainSources.of(replacement));
@@ -183,7 +183,7 @@ public class WritableModelBaseTest {
   @Test
   void setSourceWithTheSameDomainShouldNotNotify() {
     Domain<List<String>> domain = Domain.any();
-    ListModel model = new ListModel(List.of("a"), DomainSources.of(domain));
+    TestListModel model = new TestListModel(List.of("a"), DomainSources.of(domain));
     List<DomainTransition<List<String>>> observed = new ArrayList<>();
 
     model.transitions(observed::add);
@@ -195,7 +195,7 @@ public class WritableModelBaseTest {
 
   @Test
   void transitionSubscribersShouldObserveUpdatedState() {
-    ListModel model = new ListModel(List.of("a"), Domain.of(List.of("a")));
+    TestListModel model = new TestListModel(List.of("a"), Domain.of(List.of("a")));
     Domain<List<String>> next = Domain.of(List.of("b"));
     List<Domain<List<String>>> observed = new ArrayList<>();
 
@@ -210,7 +210,7 @@ public class WritableModelBaseTest {
   void transitionSubscriptionsShouldChainDomains() {
     Domain<List<String>> first = Domain.of(List.of("a"));
     Domain<List<String>> second = Domain.of(List.of("b"));
-    ListModel model = new ListModel(List.of("a"), first);
+    TestListModel model = new TestListModel(List.of("a"), first);
     List<DomainTransition<List<String>>> observed = new ArrayList<>();
 
     model.transitions(observed::add);
@@ -226,7 +226,7 @@ public class WritableModelBaseTest {
   @Test
   void shouldMakeValueImmutableInReevaluate() {
     List<String> mutableList = new ArrayList<>(List.of("a", "b"));
-    ListModel model = new ListModel(mutableList, Domain.any());
+    TestListModel model = new TestListModel(mutableList, Domain.any());
 
     List<String> storedValue = model.getRawValue().orElseThrow();
 
@@ -243,5 +243,33 @@ public class WritableModelBaseTest {
     mutableList.add("c");
 
     assertThat(storedValueAfterReevaluate).containsExactly("a", "b");
+  }
+
+  @Test
+  void throwingTransitionSubscriberShouldBeReportedAndNotStopOthers() {
+    TestListModel model = new TestListModel(List.of("a"), Domain.of(List.of("a"), List.of("b")));
+    List<DomainTransition<List<String>>> received = new ArrayList<>();
+    Throwable[] reported = new Throwable[1];
+    Thread thread = Thread.currentThread();
+    Thread.UncaughtExceptionHandler original = thread.getUncaughtExceptionHandler();
+
+    thread.setUncaughtExceptionHandler((t, failure) -> reported[0] = failure);
+
+    try {
+      model.transitions(transition -> {
+        throw new IllegalStateException("boom");
+      });
+      model.transitions(received::add);
+
+      model.setDomain(Domain.of(List.of("b")));
+    }
+    finally {
+      thread.setUncaughtExceptionHandler(original);
+    }
+
+    assertThat(received).hasSize(1);
+    assertThat(reported[0])
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessage("boom");
   }
 }

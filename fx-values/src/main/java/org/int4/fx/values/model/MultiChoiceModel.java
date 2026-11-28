@@ -2,15 +2,21 @@ package org.int4.fx.values.model;
 
 import java.util.List;
 
-import org.int4.fx.core.util.RawValue;
 import org.int4.fx.values.domain.Domain;
+import org.int4.fx.values.domain.ListEditor;
 
 /**
  * A composite model that allows multiple choices to be selected from a domain.
  * <p>
  * This model manages an ordered collection of selected items of type {@code T}.
- * It characterises the validity of the selection through a tiered validation
- * strategy:
+ * The items are held by the model's {@link #editor() editor}, and are edited
+ * through that editor. The editor is also the source of the individual items:
+ * its domain is a list-backed domain whose indexed view exposes the current
+ * items. This makes the editor suitable for mirroring in a view with
+ * {@link org.int4.fx.values.observable.DomainLists#observable(org.int4.fx.values.domain.DomainSource)}.
+ * <p>
+ * It characterises the validity of the selection through the tiered validation
+ * strategy of {@link CompositeModel}:
  * <ul>
  *   <li><b>Composite Domain</b>: Validates the collective selection (e.g.,
  *       checking if the number of selected items is within a specific range).</li>
@@ -25,22 +31,25 @@ import org.int4.fx.values.domain.Domain;
  * <p>
  * <b>Behavioral Notes:</b>
  * <ul>
- *   <li><b>Permissiveness</b>: This model is permissive. Methods like
- *       {@link #add(Object)} and {@link #setValue(Object)} will always update
- *       the model's state, even if the resulting selection violates the
- *       constraints of the composite or element domains. In such cases, the
- *       model simply becomes {@link #valid() invalid}. Note that {@link #getValue()}
- *       returns {@code null} when the model is invalid or inapplicable.</li>
+ *   <li><b>Permissiveness</b>: This model is permissive. Edits will always update
+ *       the selection, even if the resulting selection violates the constraints
+ *       of the composite or element domains. In such cases, the model simply
+ *       becomes {@link #valid() invalid}. Note that {@link #getValue()} returns
+ *       {@code null} when the model is invalid or inapplicable.</li>
  *   <li><b>Duplicates</b>: Duplicate items can be added to the selection. This model
  *       does not enforce uniqueness. Whether a selection containing duplicates is
  *       valid depends on the composite domain.</li>
  *   <li><b>Order</b>: The order of elements is preserved as they are added.</li>
- *   <li><b>Incompatible State</b>: If the model is in an {@link RawValue.Incompatible}
- *       state (e.g., due to a failed conversion), calling {@link #add(Object)}
- *       will recover the model by starting a new selection from an empty list.</li>
+ *   <li><b>Storage</b>: The items are stored by the editor. A failed conversion
+ *       marks the model as incompatible but leaves the editor's items intact;
+ *       the next edit continues from those items and re-evaluates the model.</li>
  *   <li><b>Null Items</b>: {@code null} items can be added. The resulting
  *       validity is determined by the element domain.</li>
  * </ul>
+ * <p>
+ * The model's value is the current list of items, or {@code null} when the
+ * stored value is {@code null} or the list is invalid. Setting a {@code null}
+ * value clears the editor.
  *
  * @param <T> the type of the elements in the selection
  */
@@ -100,25 +109,16 @@ public interface MultiChoiceModel<T> extends CompositeModel<List<T>, T> {
   }
 
   /**
-   * Adds an item to the selection.
+   * Returns the editor for the items of this model.
    * <p>
-   * The item is added to the end of the current selection. If the model is
-   * currently in an {@link RawValue.Incompatible} state, the selection is
-   * reset to an empty list before adding the item.
-   *
-   * @param item the item to select, may be {@code null}
-   */
-  void add(T item);
-
-  /**
-   * Removes an item from the selection.
+   * The returned editor is the source of the current items. Its domain is a
+   * list-backed domain, so its indexed view exposes the current items. Edits
+   * made through the editor immediately update this model's value and
+   * validity.
    * <p>
-   * The first occurrence of the item is removed from the current selection.
-   * If the model is in an {@link RawValue.Incompatible} state, this method
-   * has no effect.
+   * The same editor instance is returned on every call.
    *
-   * @param item the item to deselect, may be {@code null}
+   * @return the item editor, never {@code null}
    */
-  void remove(T item);
-
+  ListEditor<T> editor();
 }

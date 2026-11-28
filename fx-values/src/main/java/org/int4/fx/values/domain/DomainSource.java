@@ -64,6 +64,11 @@ public interface DomainSource<T> {
    * <p>
    * The consumer is not called for the current domain; it receives only the
    * transitions caused by changes made after subscribing.
+   * <p>
+   * If a subscriber throws, the exception is reported to the current thread's
+   * uncaught exception handler. Remaining subscribers are still notified, and
+   * the exception is not propagated to the operation that caused the
+   * transition.
    *
    * @param consumer a consumer for transitions, cannot be {@code null}
    * @return a subscription that can be used to cancel the subscription, never {@code null}

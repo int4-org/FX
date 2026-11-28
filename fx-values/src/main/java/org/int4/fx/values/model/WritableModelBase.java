@@ -95,7 +95,49 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
 
   @Override
   public final void setValue(T newValue) {
-    publish(evaluateValue(getDomain(), newValue));
+    writeValue(newValue);
+  }
+
+  /**
+   * Writes a new value to this model.
+   * <p>
+   * Called by {@link #setValue(Object)} and
+   * {@link #trySet(Object, Function, Template)} after any conversion has
+   * succeeded.
+   * <p>
+   * Implementations must apply or store the value and publish the resulting
+   * raw value through {@link #publishRawValue(RawValue)}. There is no
+   * superclass implementation to call.
+   *
+   * @param newValue the new value to write
+   */
+  protected abstract void writeValue(T newValue);
+
+  /**
+   * Publishes a new raw value for this model.
+   * <p>
+   * Subclasses that derive their value from another source, such as an editor,
+   * can use this method to update the model while keeping its validity and
+   * notifications consistent.
+   *
+   * @param rawValue the new raw value, cannot be {@code null}
+   * @throws NullPointerException if {@code rawValue} is {@code null}
+   */
+  protected final void publishRawValue(RawValue<T> rawValue) {
+    publish(Objects.requireNonNull(rawValue, "rawValue"));
+  }
+
+  /**
+   * Evaluates the given value against this model's current domain.
+   * <p>
+   * The value is made immutable through {@link #makeImmutable(Object)} before
+   * it is evaluated.
+   *
+   * @param value the value to evaluate, can be {@code null}
+   * @return the evaluated raw value, never {@code null}
+   */
+  protected final RawValue<T> evaluate(T value) {
+    return evaluateValue(getDomain(), value);
   }
 
   @Override
@@ -106,7 +148,12 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
     RawValue<T> current = getRawValue();
 
     if(!Objects.equals(current, convertedValue)) {
-      publish(convertedValue);
+      if(convertedValue instanceof RawValue.Converted<T> converted) {
+        writeValue(converted.value());
+      }
+      else {
+        publish(convertedValue);
+      }
 
       return !(convertedValue instanceof RawValue.Incompatible);
     }
@@ -162,9 +209,20 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
   private void publishTransition(DomainTransition<T> transition) {
     if(!transitionSubscribers.isEmpty()) {
       for(Consumer<DomainTransition<T>> subscriber : List.copyOf(transitionSubscribers)) {
-        subscriber.accept(transition);
+        try {
+          subscriber.accept(transition);
+        }
+        catch(Throwable t) {
+          reportSubscriberFailure(t);
+        }
       }
     }
+  }
+
+  private static void reportSubscriberFailure(Throwable failure) {
+    Thread thread = Thread.currentThread();
+
+    thread.getUncaughtExceptionHandler().uncaughtException(thread, failure);
   }
 
   private void publish(RawValue<T> newRawValue) {

@@ -86,6 +86,34 @@ class DomainSourcesTest {
   }
 
   @Test
+  void mutableShouldReportThrowingSubscribersAndContinue() {
+    DomainSources.Mutable<String> source = DomainSources.mutable(Domain.of("a"));
+    List<DomainTransition<String>> received = new ArrayList<>();
+    Throwable[] reported = new Throwable[1];
+    Thread thread = Thread.currentThread();
+    Thread.UncaughtExceptionHandler original = thread.getUncaughtExceptionHandler();
+
+    thread.setUncaughtExceptionHandler((t, failure) -> reported[0] = failure);
+
+    try {
+      source.transitions(transition -> {
+        throw new IllegalStateException("boom");
+      });
+      source.transitions(received::add);
+
+      source.set(Domain.of("b"));
+    }
+    finally {
+      thread.setUncaughtExceptionHandler(original);
+    }
+
+    assertThat(received).hasSize(1);
+    assertThat(reported[0])
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessage("boom");
+  }
+
+  @Test
   void sourcesShouldRejectNullDomains() {
     assertThatThrownBy(() -> DomainSources.of(null)).isInstanceOf(NullPointerException.class);
     assertThatThrownBy(() -> DomainSources.mutable(null)).isInstanceOf(NullPointerException.class);

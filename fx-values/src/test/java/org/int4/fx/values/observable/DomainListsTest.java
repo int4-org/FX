@@ -6,6 +6,7 @@ import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.DomainSource;
 import org.int4.fx.values.domain.ListEditor;
 import org.int4.fx.values.model.ChoiceModel;
+import org.int4.fx.values.model.MultiChoiceModel;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -55,6 +56,29 @@ class DomainListsTest {
     model.setDomain(Domain.of("B", "C"));
 
     assertThat(items).containsExactly("B", "C");
+  }
+
+  @Test
+  void observableShouldFollowAMultiChoiceModelEditor() {
+    MultiChoiceModel<String> model = MultiChoiceModel.of(Domain.any());
+    ObservableList<String> items = DomainLists.observable(model.editor());
+
+    model.editor().add("a");
+    model.editor().add("b");
+
+    assertThat(items).containsExactly("a", "b");
+
+    model.editor().set(0, "x");
+
+    assertThat(items).containsExactly("x", "b");
+
+    model.editor().remove(1);
+
+    assertThat(items).containsExactly("x");
+
+    model.setValue(java.util.List.of("c", "d"));
+
+    assertThat(items).containsExactly("c", "d");
   }
 
   @Test

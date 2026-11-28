@@ -6,7 +6,7 @@ import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.DomainSource;
 import org.int4.fx.values.domain.DomainSources;
 
-abstract class ModelBase<T> extends WritableModelBase<T> implements Model<T> {
+abstract class ModelBase<T> extends StoredModelBase<T> implements Model<T> {
 
   ModelBase(T initialValue, DomainSource<T> source) {
     super(initialValue, source);

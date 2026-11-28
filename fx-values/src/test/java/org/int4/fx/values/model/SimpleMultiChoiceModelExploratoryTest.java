@@ -2,12 +2,14 @@ package org.int4.fx.values.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import org.int4.common.test.explorer.Action;
 import org.int4.common.test.explorer.Assertion;
 import org.int4.common.test.explorer.Explorable;
 import org.int4.common.test.explorer.ExploratoryTestRunner;
 import org.int4.fx.values.domain.Domain;
+import org.int4.fx.values.domain.ListEditor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -76,7 +78,7 @@ class SimpleMultiChoiceModelExploratoryTest {
 
       expectedItems.add(item);
 
-      return () -> model.add(item);
+      return () -> model.editor().add(item);
     }
 
     @Action
@@ -91,7 +93,7 @@ class SimpleMultiChoiceModelExploratoryTest {
 
       expectedItems.add(null);
 
-      return () -> model.add(null);
+      return () -> model.editor().add(null);
     }
 
     @Action
@@ -101,7 +103,7 @@ class SimpleMultiChoiceModelExploratoryTest {
         expectedItems.remove(item);
       }
 
-      return () -> model.remove(item);
+      return () -> removeFirst(item);
     }
 
     @Action
@@ -110,7 +112,19 @@ class SimpleMultiChoiceModelExploratoryTest {
         expectedItems.remove(null);
       }
 
-      return () -> model.remove(null);
+      return () -> removeFirst(null);
+    }
+
+    private void removeFirst(String item) {
+      ListEditor<String> editor = model.editor();
+
+      for(long index = 0; index < editor.size(); index++) {
+        if(Objects.equals(editor.get(index), item)) {
+          editor.remove(index);
+
+          return;
+        }
+      }
     }
 
     @Action
