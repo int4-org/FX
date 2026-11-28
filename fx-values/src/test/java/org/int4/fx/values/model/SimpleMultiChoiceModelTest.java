@@ -124,40 +124,15 @@ class SimpleMultiChoiceModelTest {
   }
 
   @Test
-  void trySetShouldReplaceTheEditorItems() {
+  void setIncompatibleShouldLeaveEditorItemsAndRecoverOnEdit() {
     MultiChoiceModel<String> model = MultiChoiceModel.of(List.of("A"), Domain.any());
 
-    assertThat(model.trySet(List.of("B"), value -> value, INCOMPATIBLE_TEMPLATE)).isTrue();
-
-    assertThat(model.getValue()).containsExactly("B");
-    assertThat(model.editor().size()).isEqualTo(1);
-    assertThat(model.editor().get(0)).isEqualTo("B");
-    assertThat(model.trySet(List.of("B"), value -> value, INCOMPATIBLE_TEMPLATE)).isFalse();
-  }
-
-  @Test
-  void trySetFailureShouldMarkTheModelIncompatibleAndLeaveTheEditorUnchanged() {
-    MultiChoiceModel<String> model = MultiChoiceModel.of(List.of("A"), Domain.any());
-
-    assertThat(model.trySet("invalid", value -> {
-      throw new IllegalArgumentException("cannot convert");
-    }, INCOMPATIBLE_TEMPLATE)).isFalse();
+    model.setIncompatible(INCOMPATIBLE_TEMPLATE);
 
     assertThat(model.getRawValue()).isEqualTo(RawValue.incompatible(INCOMPATIBLE_TEMPLATE));
     assertThat(model.isValid()).isFalse();
     assertThat(model.editor().size()).isEqualTo(1);
     assertThat(model.editor().get(0)).isEqualTo("A");
-  }
-
-  @Test
-  void editorEditsShouldRecoverFromAnIncompatibleState() {
-    MultiChoiceModel<String> model = MultiChoiceModel.of(List.of("A"), Domain.any());
-
-    model.trySet("invalid", value -> {
-      throw new IllegalArgumentException("cannot convert");
-    }, INCOMPATIBLE_TEMPLATE);
-
-    assertThat(model.getRawValue()).isInstanceOf(RawValue.Incompatible.class);
 
     model.editor().add("B");
 

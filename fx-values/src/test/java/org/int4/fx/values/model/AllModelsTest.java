@@ -404,28 +404,19 @@ public class AllModelsTest {
 
   @ParameterizedTest
   @ArgumentsSource(Models.class)
-  <M extends Model<T>, T, D extends Domain<T>> void trySetTest(Case<M, T, D> c) {
+  <M extends Model<T>, T, D extends Domain<T>> void setIncompatibleTest(Case<M, T, D> c) {
     M m = c.creator.apply(c.validInDomain1, c.domain1);
 
-    assertThat(m.trySet(c.validInBoth, v -> v, INCOMPATIBLE_TEMPLATE)).isTrue();
-    assertThat(m.isValid()).isTrue();
-    assertThat(m.getRawValue()).isEqualTo(RawValue.valid(c.validInBoth));
+    m.setIncompatible(INCOMPATIBLE_TEMPLATE);
 
-    assertThat(m.trySet(c.validInBoth, v -> { throw new NumberFormatException(); }, INCOMPATIBLE_TEMPLATE)).isFalse();
     assertThat(m.isValid()).isFalse();
+    assertThat(m.getValue()).isNull();
     assertThat(m.getRawValue()).isEqualTo(RawValue.incompatible(INCOMPATIBLE_TEMPLATE));
 
-    assertThat(m.trySet(c.validInBoth, v -> v, INCOMPATIBLE_TEMPLATE)).isTrue();
+    m.setValue(c.validInBoth);
+
     assertThat(m.isValid()).isTrue();
     assertThat(m.getRawValue()).isEqualTo(RawValue.valid(c.validInBoth));
-
-    assertThat(m.trySet(c.validInDomain1, v -> v, INCOMPATIBLE_TEMPLATE)).isTrue();
-    assertThat(m.isValid()).isTrue();
-    assertThat(m.getRawValue()).isEqualTo(RawValue.valid(c.validInDomain1));
-
-    assertThat(m.trySet(c.validInDomain1, v -> v, INCOMPATIBLE_TEMPLATE)).isFalse();
-    assertThat(m.isValid()).isTrue();
-    assertThat(m.getRawValue()).isEqualTo(RawValue.valid(c.validInDomain1));
   }
 
   @ParameterizedTest

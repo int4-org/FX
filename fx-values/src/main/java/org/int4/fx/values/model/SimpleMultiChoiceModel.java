@@ -2,13 +2,11 @@ package org.int4.fx.values.model;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 
 import javafx.beans.value.ObservableValue;
 
 import org.int4.common.collection.Immutable;
 import org.int4.fx.core.util.RawValue;
-import org.int4.fx.core.util.Template;
 import org.int4.fx.core.util.UpdatableValue;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.DomainSources;
@@ -65,29 +63,6 @@ class SimpleMultiChoiceModel<T> extends WritableModelBase<List<T>> implements Mu
   @Override
   protected void writeValue(List<T> newValue) {
     applyItems(newValue);
-  }
-
-  @Override
-  public <U> boolean trySet(U value, Function<U, List<T>> converter, Template template) {
-    Objects.requireNonNull(converter, "converter");
-    Objects.requireNonNull(template, "template");
-
-    List<T> converted;
-
-    try {
-      converted = converter.apply(value);
-    }
-    catch(Exception e) {
-      publishRawValue(RawValue.incompatible(template));
-
-      return false;
-    }
-
-    boolean changed = !Objects.equals(editorItems(), converted) || !evaluate(converted).equals(getRawValue());
-
-    applyItems(converted);
-
-    return changed;
   }
 
   @Override

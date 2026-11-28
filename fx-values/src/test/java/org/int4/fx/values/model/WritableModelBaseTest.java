@@ -3,7 +3,6 @@ package org.int4.fx.values.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.function.Function;
 
 import org.int4.fx.core.util.Observe;
 import org.int4.fx.core.util.RawValue;
@@ -17,8 +16,6 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class WritableModelBaseTest {
-
-  private static final Template TEMPLATE = Template.of("test");
 
   static class TestListModel extends ModelBase<List<String>> {
     TestListModel(List<String> initialValue, Domain<List<String>> initialDomain) {
@@ -68,20 +65,20 @@ public class WritableModelBaseTest {
   }
 
   @Test
-  void shouldMakeValueImmutableInTrySet() {
-    TestListModel model = new TestListModel(List.of(), Domain.any());
-    List<String> mutableList = new ArrayList<>(List.of("a", "b"));
+  void setIncompatibleShouldMarkTheModelInvalidAndRecoverWithSetValue() {
+    TestListModel model = new TestListModel(List.of("a"), Domain.any());
+    Template reason = Template.of("test.incompatible");
 
-    model.trySet(mutableList, Function.identity(), TEMPLATE);
+    model.setIncompatible(reason);
 
-    List<String> storedValue = model.getRawValue().orElseThrow();
+    assertThat(model.isInvalid()).isTrue();
+    assertThat(model.getRawValue()).isEqualTo(RawValue.incompatible(reason));
+    assertThat(model.getValue()).isNull();
 
-    assertThat(storedValue).isNotSameAs(mutableList);
-    assertThat(storedValue).containsExactly("a", "b");
+    model.setValue(List.of("b"));
 
-    mutableList.add("c");
-
-    assertThat(storedValue).containsExactly("a", "b");
+    assertThat(model.isValid()).isTrue();
+    assertThat(model.getValue()).containsExactly("b");
   }
 
   @Test

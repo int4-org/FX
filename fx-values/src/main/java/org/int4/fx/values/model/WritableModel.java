@@ -1,10 +1,10 @@
 package org.int4.fx.values.model;
 
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 import javafx.beans.value.ObservableValue;
 
+import org.int4.fx.core.util.RawValue;
 import org.int4.fx.core.util.Template;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.DomainSource;
@@ -26,8 +26,9 @@ import org.int4.fx.values.domain.DomainSource;
  *   <li>{@link #getValue()} returns {@code null} if the model is not
  *       applicable, currently invalid, or if the stored value is
  *       actually {@code null}.</li>
- *   <li>Setting a value via {@link #setValue(Object)} or {@link #trySet(Object, Function, Template)}
- *       updates the stored value and triggers listener notifications.</li>
+ *   <li>Setting a value via {@link #setValue(Object)} updates the stored
+ *       value and triggers listener notifications; {@link #setIncompatible(Template)}
+ *       records an input conversion failure instead.</li>
  * </ul>
  *
  * @param <T> the internal value type stored by this model
@@ -108,33 +109,20 @@ public interface WritableModel<T> extends ObservableModel<T>, DomainSource<T> {
   T getValue();
 
   /**
-   * Attempts to set this model's value using the supplied converter.
+   * Marks this model's current input as incompatible.
    * <p>
-   * The provided conversion function may throw an exception.
+   * This is used when a control cannot convert its current input to the model's
+   * value type. The model becomes invalid, {@link #getValue()} returns
+   * {@code null}, and {@link #getRawValue()} becomes
+   * {@link RawValue.Incompatible}.
    * <p>
-   * If conversion succeeds and the model's value changes as a result, the
-   * method returns {@code true}.
-   * <p>
-   * If the conversion fails (by throwing an exception), the model is marked
-   * as invalid due to unconvertible input, its {@link #getRawValue()} becomes
-   * {@link org.int4.fx.core.util.RawValue.Incompatible}, and the method returns {@code false}.
-   * <p>
-   * Conversion success does not imply validity; validity is determined
-   * independently by the model, based on the current domain and other
-   * constraints. Therefore, a {@code false} return value does not
-   * necessarily mean the model is invalid; it may also mean the value
-   * was unchanged.
+   * A subsequent successful {@link #setValue(Object)} or model-specific edit
+   * clears the incompatible state.
    *
-   * @param <S> the source value type
-   * @param value the value to convert, may be {@code null}
-   * @param converter a conversion function producing a model value, cannot be
-   *   {@code null}; may throw an exception
-   * @param template a template, cannot be {@code null}
-   * @return {@code true} if the conversion succeeded and the value was updated,
-   *   otherwise {@code false} if conversion failed or the value was unchanged
-   * @throws NullPointerException if {@code converter} is {@code null}
+   * @param reason the reason the input is incompatible, cannot be {@code null}
+   * @throws NullPointerException if {@code reason} is {@code null}
    */
-  <S> boolean trySet(S value, Function<S, T> converter, Template template);
+  void setIncompatible(Template reason);
 
   /**
    * Sets the stored value of this model.

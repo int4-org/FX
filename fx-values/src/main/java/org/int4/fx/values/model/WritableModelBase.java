@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 import javafx.beans.value.ObservableValue;
 import javafx.util.Subscription;
@@ -101,13 +100,10 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
   /**
    * Writes a new value to this model.
    * <p>
-   * Called by {@link #setValue(Object)} and
-   * {@link #trySet(Object, Function, Template)} after any conversion has
-   * succeeded.
-   * <p>
-   * Implementations must apply or store the value and publish the resulting
-   * raw value through {@link #publishRawValue(RawValue)}. There is no
-   * superclass implementation to call.
+   * Called by {@link #setValue(Object)}. Implementations must apply or store
+   * the value and publish the resulting raw value through
+   * {@link #publishRawValue(RawValue)}. There is no superclass implementation
+   * to call.
    *
    * @param newValue the new value to write
    */
@@ -141,24 +137,12 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
   }
 
   @Override
-  public <U> boolean trySet(U value, Function<U, T> converter, Template template) {
-    Objects.requireNonNull(template, "template");
+  public final void setIncompatible(Template reason) {
+    RawValue<T> value = RawValue.incompatible(Objects.requireNonNull(reason, "reason"));
 
-    RawValue<T> convertedValue = convert(value, converter, template);
-    RawValue<T> current = getRawValue();
-
-    if(!Objects.equals(current, convertedValue)) {
-      if(convertedValue instanceof RawValue.Converted<T> converted) {
-        writeValue(converted.value());
-      }
-      else {
-        publish(convertedValue);
-      }
-
-      return !(convertedValue instanceof RawValue.Incompatible);
+    if(!value.equals(getRawValue())) {
+      publishRawValue(value);
     }
-
-    return false;
   }
 
   final void updateDomain(Domain<T> domain) {
@@ -237,15 +221,6 @@ abstract class WritableModelBase<T> extends ObservableModelBase<T> implements Wr
       case RawValue.Incompatible<T> i -> i;
       case RawValue<T> rv -> evaluateValue(domain, rv.orElseThrow());
     };
-  }
-
-  private <U> RawValue<T> convert(U value, Function<U, T> converter, Template template) {
-    try {
-      return evaluateValue(getDomain(), converter.apply(value));
-    }
-    catch(Exception e) {
-      return RawValue.incompatible(template);
-    }
   }
 
   private RawValue<T> evaluateValue(Domain<T> domain, T newValue) {

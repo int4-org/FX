@@ -548,11 +548,7 @@ public final class ModelLinker<N extends Node, T> {
     assert isConnected();
 
     if(incompatibleReason != null) {
-      model.trySet(
-        null,
-        x -> { throw new RuntimeException(); },  // TODO ugly, to be resolved when trySet is replaced
-        incompatibleReason
-      );
+      model.setIncompatible(incompatibleReason);
     }
     else {
       model.setValue(controlInput);
