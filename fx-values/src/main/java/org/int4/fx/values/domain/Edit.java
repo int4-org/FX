@@ -1,9 +1,10 @@
 package org.int4.fx.values.domain;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
+import org.int4.common.collection.Immutable;
 
 /**
  * Describes how the successor domain was produced from its predecessor.
@@ -35,9 +36,7 @@ public sealed interface Edit<T> {
      * Constructs a new instance.
      */
     public Indexed {
-      Objects.requireNonNull(changes, "changes");
-
-      changes = Collections.unmodifiableList(new ArrayList<>(changes));
+      changes = Immutable.of(Objects.requireNonNull(changes, "changes"));
     }
   }
 

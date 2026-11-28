@@ -2,13 +2,19 @@ package org.int4.fx.values.domain;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 
 import javafx.util.Subscription;
 
+import org.int4.common.collection.Immutable;
 import org.int4.common.collection.cow.BTreeList;
 import org.int4.fx.values.domain.Edit.IndexedChange;
 
@@ -48,7 +54,52 @@ public final class ListDomain<T> implements Domain<T> {
    * @throws NullPointerException if {@code items} is {@code null}
    */
   public static <T> ListDomain<T> from(List<? extends T> items) {
-    return new ListDomain<>(new BTreeList<>(Objects.requireNonNull(items, "items")), false);
+    return new ListDomain<>(toBTreeList(Objects.requireNonNull(items, "items")), false);
+  }
+
+  /**
+   * Creates a frozen {@link BTreeList} with the supplied items, reusing the
+   * structure of a {@link BTreeList} when possible.
+   *
+   * @param <T> the value type
+   * @param items the items, cannot be {@code null}
+   * @return a frozen list, never {@code null}
+   */
+  static <T> BTreeList<T> toBTreeList(Collection<? extends T> items) {
+    if(items instanceof BTreeList<?> list) {
+      @SuppressWarnings("unchecked")
+      BTreeList<T> cast = (BTreeList<T>)list;
+
+      return cast.snapshot();
+    }
+
+    BTreeList<T> result = new BTreeList<>(items);
+
+    result.freeze();
+
+    return result;
+  }
+
+  /**
+   * Creates a stable snapshot of the supplied elements.
+   * <p>
+   * The snapshot reuses the supplied list when it is already immutable, and
+   * otherwise copies it. A non-list collection is copied into an unmodifiable
+   * list.
+   *
+   * @param <T> the value type
+   * @param elements the elements, cannot be {@code null}
+   * @return a stable list, never {@code null}
+   */
+  static <T> List<T> snapshot(Collection<? extends T> elements) {
+    if(elements instanceof List<?> list) {
+      @SuppressWarnings("unchecked")
+      List<T> cast = (List<T>)list;
+
+      return Immutable.of(cast);
+    }
+
+    return Collections.unmodifiableList(new ArrayList<>(elements));
   }
 
   /**
@@ -301,42 +352,263 @@ public final class ListDomain<T> implements Domain<T> {
     }
 
     @Override
-    public void batch(Runnable action) {
-      Objects.requireNonNull(action, "action");
+    public boolean addAll(long index, Collection<? extends T> elements) {
+      Objects.requireNonNull(elements, "elements");
+      Objects.checkIndex(index, items.size() + 1);
 
-      if(batchDepth++ > 0) {
-        try {
-          action.run();
+      if(elements.isEmpty()) {
+        return false;
+      }
+
+      List<T> inserted = ListDomain.snapshot(elements);
+
+      items.addAll((int)index, inserted);
+
+      publishChanges(List.of(new IndexedChange.Insert<>(index, inserted)));
+
+      return true;
+    }
+
+    @Override
+    public boolean setAll(Collection<? extends T> elements) {
+      Objects.requireNonNull(elements, "elements");
+
+      int currentSize = items.size();
+      int incomingSize = elements.size();
+      int common = Math.min(currentSize, incomingSize);
+      boolean changed = currentSize != incomingSize;
+      Iterator<? extends T> source = elements.iterator();
+      List<IndexedChange<T>> changes = new ArrayList<>();
+      ListIterator<T> target = items.listIterator();
+
+      for(int index = 0; index < common; index++) {
+        T element = source.next();
+        T previous = target.next();
+
+        if(!Objects.equals(previous, element)) {
+          target.set(element);
+          changes.add(new IndexedChange.Set<>(index, previous, element));
         }
-        finally {
-          batchDepth--;
+      }
+
+      if(currentSize > common) {
+        List<T> removed = new ArrayList<>(currentSize - common);
+
+        for(int index = 0; index < currentSize - common; index++) {
+          removed.add(target.next());
+          target.remove();
         }
 
+        changes.add(new IndexedChange.Remove<>(common, removed));
+      }
+      else if(incomingSize > common) {
+        List<T> added = new ArrayList<>(incomingSize - common);
+
+        while(source.hasNext()) {
+          T element = source.next();
+
+          target.add(element);
+          added.add(element);
+        }
+
+        changes.add(new IndexedChange.Insert<>(common, added));
+      }
+
+      publishChanges(changes);
+
+      return changed || !changes.isEmpty();
+    }
+
+    @Override
+    public boolean replaceRange(long from, long to, Collection<? extends T> elements) {
+      Objects.requireNonNull(elements, "elements");
+      Objects.checkFromToIndex(from, to, items.size());
+
+      if(elements.isEmpty() && from == to) {
+        return false;
+      }
+
+      int start = (int)from;
+      int rangeSize = (int)(to - from);
+      int incomingSize = elements.size();
+      int matched = Math.min(rangeSize, incomingSize);
+      List<IndexedChange<T>> changes = new ArrayList<>();
+      ListIterator<T> target = items.listIterator(start);
+      Iterator<? extends T> source = elements.iterator();
+
+      for(int index = 0; index < matched; index++) {
+        T previous = target.next();
+        T element = source.next();
+
+        if(!Objects.equals(previous, element)) {
+          target.set(element);
+          changes.add(new IndexedChange.Set<>(start + index, previous, element));
+        }
+      }
+
+      if(rangeSize > matched) {
+        int removeCount = rangeSize - matched;
+        List<T> removed = new ArrayList<>(removeCount);
+
+        for(int index = 0; index < removeCount; index++) {
+          removed.add(target.next());
+          target.remove();
+        }
+
+        changes.add(new IndexedChange.Remove<>(start + matched, removed));
+      }
+      else if(incomingSize > matched) {
+        List<T> added = new ArrayList<>(incomingSize - matched);
+
+        while(source.hasNext()) {
+          T element = source.next();
+
+          target.add(element);
+          added.add(element);
+        }
+
+        changes.add(new IndexedChange.Insert<>(start + matched, added));
+      }
+
+      publishChanges(changes);
+
+      return true;
+    }
+
+    @Override
+    public boolean removeIf(Predicate<? super T> filter) {
+      Objects.requireNonNull(filter, "filter");
+
+      List<IndexedChange<T>> changes = new ArrayList<>();
+
+      try {
+        removeIfInternal(filter, changes);
+      }
+      catch(Throwable t) {
+        publishChanges(changes);
+
+        throw t;
+      }
+
+      publishChanges(changes);
+
+      return !changes.isEmpty();
+    }
+
+    private void removeIfInternal(Predicate<? super T> filter, List<IndexedChange<T>> changes) {
+      ListIterator<T> target = items.listIterator();
+      int index = 0;
+      int runStart = -1;
+      List<T> removed = null;
+
+      while(target.hasNext()) {
+        T item = target.next();
+
+        if(filter.test(item)) {
+          if(removed == null) {
+            runStart = index;
+            removed = new ArrayList<>();
+          }
+
+          removed.add(item);
+          target.remove();
+        }
+        else {
+          if(removed != null) {
+            changes.add(new IndexedChange.Remove<>(runStart, removed));
+            removed = null;
+          }
+
+          index++;
+        }
+      }
+
+      if(removed != null) {
+        changes.add(new IndexedChange.Remove<>(runStart, removed));
+      }
+    }
+
+    @Override
+    public void replaceAll(UnaryOperator<T> operator) {
+      Objects.requireNonNull(operator, "operator");
+
+      List<IndexedChange<T>> changes = new ArrayList<>();
+
+      try {
+        replaceAllInternal(operator, changes);
+      }
+      catch(Throwable t) {
+        publishChanges(changes);
+
+        throw t;
+      }
+
+      publishChanges(changes);
+    }
+
+    private void replaceAllInternal(UnaryOperator<T> operator, List<IndexedChange<T>> changes) {
+      ListIterator<T> target = items.listIterator();
+      int index = 0;
+
+      while(target.hasNext()) {
+        T previous = target.next();
+        T element = operator.apply(previous);
+
+        if(!Objects.equals(previous, element)) {
+          target.set(element);
+          changes.add(new IndexedChange.Set<>(index, previous, element));
+        }
+
+        index++;
+      }
+    }
+
+    private void publishChanges(List<IndexedChange<T>> changes) {
+      if(changes.isEmpty()) {
         return;
       }
 
-      List<IndexedChange<T>> changes = batchChanges = new ArrayList<>();
+      if(batchDepth > 0) {
+        batchChanges.addAll(changes);
+      }
+      else {
+        update(new Edit.Indexed<>(changes));
+      }
+    }
+
+    @Override
+    public void batch(Runnable action) {
+      Objects.requireNonNull(action, "action");
+
+      boolean outer = batchDepth == 0;
+      BTreeList<T> checkpoint = items.fork();
+      List<IndexedChange<T>> changes = outer ? new ArrayList<>() : batchChanges;
+      int changeCount = changes.size();
+
+      if(outer) {
+        batchChanges = changes;
+      }
+
+      batchDepth++;
 
       try {
         action.run();
       }
       catch(Throwable t) {
-
-        /*
-         * Edits are applied in place; a fork of the last committed domain
-         * restores the working list and leaves it modifiable.
-         */
-
-        items = domain.items.fork();
+        items = checkpoint;
+        changes.subList(changeCount, changes.size()).clear();
 
         throw t;
       }
       finally {
-        batchDepth = 0;
-        batchChanges = null;
+        batchDepth--;
+
+        if(outer) {
+          batchChanges = null;
+        }
       }
 
-      if(!changes.isEmpty()) {
+      if(outer && !changes.isEmpty()) {
         update(new Edit.Indexed<>(changes));
       }
     }
@@ -363,7 +635,12 @@ public final class ListDomain<T> implements Domain<T> {
         DomainTransition<T> transition = new DomainTransition<>(previous, domain, edit);
 
         for(Consumer<DomainTransition<T>> subscriber : List.copyOf(subscribers)) {
-          subscriber.accept(transition);
+          try {
+            subscriber.accept(transition);
+          }
+          catch(Throwable t) {
+            SubscriberSupport.report(t);
+          }
         }
       }
     }

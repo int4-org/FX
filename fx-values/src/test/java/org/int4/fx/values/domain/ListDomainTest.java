@@ -657,6 +657,371 @@ class ListDomainTest {
       .isEqualTo("ListDomain[includesNull=true; size=2]");
   }
 
+  @Test
+  void addAllShouldInsertAndPublishOneTransition() {
+    ListEditor<String> editor = ListDomain.of("a", "d").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.addAll(1, List.of("b", "c"))).isTrue();
+
+    assertThat(asList(editor)).containsExactly("a", "b", "c", "d");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Insert<>(1, List.of("b", "c"))
+    )));
+  }
+
+  @Test
+  void addAllShouldReturnFalseForEmptyCollection() {
+    ListEditor<String> editor = ListDomain.of("a").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.addAll(List.of())).isFalse();
+    assertThat(transitions).isEmpty();
+  }
+
+  @Test
+  void addAllShouldSupportNullElements() {
+    ListEditor<String> editor = ListDomain.of("a").nullable().editor();
+
+    assertThat(editor.addAll(1, Arrays.asList("b", null))).isTrue();
+    assertThat(asList(editor)).containsExactly("a", "b", null);
+  }
+
+  @Test
+  void setAllShouldReplaceCommonPrefixAndPublishOneTransition() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.setAll(List.of("a", "x", "c"))).isTrue();
+
+    assertThat(asList(editor)).containsExactly("a", "x", "c");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(1, "b", "x")
+    )));
+  }
+
+  @Test
+  void setAllShouldHandleLongerAndShorterCollections() {
+    ListEditor<String> longer = ListDomain.of("a", "b").editor();
+    List<DomainTransition<String>> longerTransitions = new ArrayList<>();
+
+    longer.transitions(longerTransitions::add);
+
+    assertThat(longer.setAll(List.of("a", "b", "c"))).isTrue();
+    assertThat(asList(longer)).containsExactly("a", "b", "c");
+    assertThat(longerTransitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Insert<>(2, List.of("c"))
+    )));
+
+    ListEditor<String> shorter = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> shorterTransitions = new ArrayList<>();
+
+    shorter.transitions(shorterTransitions::add);
+
+    assertThat(shorter.setAll(List.of("a"))).isTrue();
+    assertThat(asList(shorter)).containsExactly("a");
+    assertThat(shorterTransitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Remove<>(1, List.of("b", "c"))
+    )));
+  }
+
+  @Test
+  void setAllShouldReturnFalseForUnchangedContent() {
+    ListEditor<String> editor = ListDomain.of("a", "b").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.setAll(List.of("a", "b"))).isFalse();
+    assertThat(transitions).isEmpty();
+  }
+
+  @Test
+  void replaceRangeShouldReplaceAndPublishOneTransition() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c", "d").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.replaceRange(1, 3, List.of("x", "y", "z"))).isTrue();
+
+    assertThat(asList(editor)).containsExactly("a", "x", "y", "z", "d");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(1, "b", "x"),
+      new IndexedChange.Set<>(2, "c", "y"),
+      new IndexedChange.Insert<>(3, List.of("z"))
+    )));
+  }
+
+  @Test
+  void replaceRangeShouldInsertRemoveAndNoOp() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.replaceRange(1, 1, List.of())).isFalse();
+    assertThat(transitions).isEmpty();
+
+    assertThat(editor.replaceRange(1, 1, List.of("x"))).isTrue();
+    assertThat(asList(editor)).containsExactly("a", "x", "b", "c");
+
+    transitions.clear();
+
+    assertThat(editor.replaceRange(2, 4, List.of())).isTrue();
+    assertThat(asList(editor)).containsExactly("a", "x");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Remove<>(2, List.of("b", "c"))
+    )));
+  }
+
+  @Test
+  void replaceRangeShouldRejectInvalidRanges() {
+    ListEditor<String> editor = ListDomain.of("a", "b").editor();
+
+    assertThatThrownBy(() -> editor.replaceRange(-1, 1, List.of())).isInstanceOf(IndexOutOfBoundsException.class);
+    assertThatThrownBy(() -> editor.replaceRange(0, 3, List.of())).isInstanceOf(IndexOutOfBoundsException.class);
+    assertThatThrownBy(() -> editor.replaceRange(2, 1, List.of())).isInstanceOf(IndexOutOfBoundsException.class);
+  }
+
+  @Test
+  void removeIfShouldRemoveAndPublishOneTransition() {
+    ListEditor<String> editor = ListDomain.of("a", "bb", "c", "dd").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.removeIf(value -> value.length() == 2)).isTrue();
+
+    assertThat(asList(editor)).containsExactly("a", "c");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Remove<>(1, List.of("bb")),
+      new IndexedChange.Remove<>(2, List.of("dd"))
+    )));
+  }
+
+  @Test
+  void removeIfShouldReturnFalseWhenNothingMatches() {
+    ListEditor<String> editor = ListDomain.of("a", "b").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThat(editor.removeIf(value -> value.equals("c"))).isFalse();
+    assertThat(transitions).isEmpty();
+  }
+
+  @Test
+  void replaceAllShouldTransformElementsAndPublishOneTransition() {
+    ListEditor<String> editor = ListDomain.of("a", "bb").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.replaceAll(value -> value + "!");
+
+    assertThat(asList(editor)).containsExactly("a!", "bb!");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(0, "a", "a!"),
+      new IndexedChange.Set<>(1, "bb", "bb!")
+    )));
+  }
+
+  @Test
+  void replaceAllShouldNotPublishForUnchangedElements() {
+    ListEditor<String> editor = ListDomain.of("a", "b").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.replaceAll(value -> value);
+
+    assertThat(transitions).isEmpty();
+  }
+
+  @Test
+  void nestedBatchShouldRollbackOnlyItsOwnChanges() {
+    ListEditor<String> editor = ListDomain.of("a").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.batch(() -> {
+      editor.add("b");
+
+      try {
+        editor.batch(() -> {
+          editor.add("c");
+          throw new IllegalStateException("boom");
+        });
+      }
+      catch(IllegalStateException e) {
+        // expected
+      }
+
+      editor.add("d");
+    });
+
+    assertThat(asList(editor)).containsExactly("a", "b", "d");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Insert<>(1, List.of("b")),
+      new IndexedChange.Insert<>(2, List.of("d"))
+    )));
+  }
+
+  @Test
+  void removeIfInsideBatchShouldRollbackOnlyItsChangesWhenFilterThrows() {
+    ListEditor<String> editor = ListDomain.of("a", "bb", "c", "dd").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.batch(() -> {
+      editor.add("e");
+
+      try {
+        editor.batch(() -> editor.removeIf(value -> {
+          if(value.equals("dd")) {
+            throw new IllegalStateException("boom");
+          }
+
+          return value.length() == 2;
+        }));
+      }
+      catch(IllegalStateException e) {
+        // expected
+      }
+
+      editor.add("f");
+    });
+
+    assertThat(asList(editor)).containsExactly("a", "bb", "c", "dd", "e", "f");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Insert<>(4, List.of("e")),
+      new IndexedChange.Insert<>(5, List.of("f"))
+    )));
+  }
+
+  @Test
+  void removeIfWithoutBatchShouldKeepPartialChangesOnException() {
+    ListEditor<String> editor = ListDomain.of("a", "bb", "c", "dd").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThatThrownBy(() -> editor.removeIf(value -> {
+      if(value.equals("dd")) {
+        throw new IllegalStateException("boom");
+      }
+
+      return value.length() == 2;
+    })).isInstanceOf(IllegalStateException.class);
+
+    assertThat(asList(editor)).containsExactly("a", "c", "dd");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Remove<>(1, List.of("bb"))
+    )));
+  }
+
+  @Test
+  void replaceAllInsideBatchShouldRollbackOnlyItsChangesWhenOperatorThrows() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    editor.batch(() -> {
+      editor.set(2, "z");
+
+      try {
+        editor.batch(() -> editor.replaceAll(value -> {
+          if(value.equals("b")) {
+            throw new IllegalStateException("boom");
+          }
+
+          return value.toUpperCase();
+        }));
+      }
+      catch(IllegalStateException e) {
+        // expected
+      }
+
+      editor.set(0, "x");
+    });
+
+    assertThat(asList(editor)).containsExactly("x", "b", "z");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(2, "c", "z"),
+      new IndexedChange.Set<>(0, "a", "x")
+    )));
+  }
+
+  @Test
+  void replaceAllWithoutBatchShouldKeepPartialChangesOnException() {
+    ListEditor<String> editor = ListDomain.of("a", "b", "c").editor();
+    List<DomainTransition<String>> transitions = new ArrayList<>();
+
+    editor.transitions(transitions::add);
+
+    assertThatThrownBy(() -> editor.replaceAll(value -> {
+      if(value.equals("b")) {
+        throw new IllegalStateException("boom");
+      }
+
+      return value.toUpperCase();
+    })).isInstanceOf(IllegalStateException.class);
+
+    assertThat(asList(editor)).containsExactly("A", "b", "c");
+    assertThat(transitions).hasSize(1);
+    assertThat(transitions.get(0).edit()).isEqualTo(new Edit.Indexed<>(List.of(
+      new IndexedChange.Set<>(0, "a", "A")
+    )));
+  }
+
+  @Test
+  void throwingSubscriberShouldBeReportedAndNotStopOtherSubscribers() {
+    ListEditor<String> editor = ListDomain.of("a").editor();
+    List<DomainTransition<String>> received = new ArrayList<>();
+    Throwable[] reported = new Throwable[1];
+    Thread thread = Thread.currentThread();
+    Thread.UncaughtExceptionHandler original = thread.getUncaughtExceptionHandler();
+
+    thread.setUncaughtExceptionHandler((t, failure) -> reported[0] = failure);
+
+    try {
+      editor.transitions(transition -> {
+        throw new IllegalStateException("boom");
+      });
+      editor.transitions(received::add);
+
+      editor.add("b");
+    }
+    finally {
+      thread.setUncaughtExceptionHandler(original);
+    }
+
+    assertThat(received).hasSize(1);
+    assertThat(reported[0])
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessage("boom");
+  }
+
   private static <T> List<T> asList(ListEditor<T> editor) {
     List<T> result = new ArrayList<>();
 
