@@ -1,5 +1,5 @@
 /**
- * Provides fluent, declarative builders for JavaFX controls, layout panes, and shapes.
+ * Provides fluent, declarative builders for JavaFX controls, layout panes, shapes, and menus.
  * <p>
  * This module enables construction of JavaFX scene graphs in a model-driven, reactive style.
  * Builders support:
@@ -30,8 +30,10 @@ module org.int4.fx.builders {
   exports org.int4.fx.builders.control;
   exports org.int4.fx.builders.custom;
   exports org.int4.fx.builders.event;
+  exports org.int4.fx.builders.menu;
   exports org.int4.fx.builders.pane;
   exports org.int4.fx.builders.shape;
+  exports org.int4.fx.builders.spi;
   exports org.int4.fx.builders.strategy;
 }
 

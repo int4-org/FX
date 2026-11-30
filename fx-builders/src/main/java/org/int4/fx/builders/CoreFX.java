@@ -6,7 +6,7 @@ package org.int4.fx.builders;
  * {@link #FX} is the standard all-in-one factory, combining the builder groups
  * {@link Controls}, {@link Panes}, and {@link Shapes}. Scene construction is
  * provided separately by {@link Scenes}. Use {@link Controls#CONTROLS},
- * {@link Panes#PANES}, or {@link Shapes#SHAPES} when a narrower import is
+ * {@link Menus#MENUS}, {@link Panes#PANES}, or {@link Shapes#SHAPES} when a narrower import is
  * preferred.
  * <p>
  * Builders are configured fluently; configuration methods return the builder,
@@ -19,7 +19,7 @@ package org.int4.fx.builders;
  * Applications can extend this interface with additional default methods and
  * expose an application-specific {@code FX} entry point.
  */
-public interface CoreFX extends Controls, Panes, Shapes {
+public interface CoreFX extends Controls, Menus, Panes, Shapes {
 
   /**
    * The standard builder factory instance.

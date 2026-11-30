@@ -9,6 +9,7 @@
  *   <li>Resolving and attaching child nodes</li>
  *   <li>Setting single content nodes for containers or controls</li>
  *   <li>Converting arbitrary builder input into JavaFX nodes</li>
+ *   <li>Converting resolved values into menu items or menus</li>
  * </ul>
  * <p>
  * <b>Extensibility</b>

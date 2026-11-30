@@ -12,6 +12,7 @@ import org.int4.fx.builders.control.ComboBoxBuilder;
 import org.int4.fx.builders.control.DatePickerBuilder;
 import org.int4.fx.builders.control.LabelBuilder;
 import org.int4.fx.builders.control.ListViewBuilder;
+import org.int4.fx.builders.control.MenuBarBuilder;
 import org.int4.fx.builders.control.MenuButtonBuilder;
 import org.int4.fx.builders.control.ScrollPaneBuilder;
 import org.int4.fx.builders.control.SliderBuilder;
@@ -194,6 +195,19 @@ public interface Controls {
    */
   default DatePickerBuilder datePicker(String... styleClasses) {
     return new DatePickerBuilder(styleClasses);
+  }
+
+  /**
+   * Creates a builder for a {@link javafx.scene.control.MenuBar}, initialising
+   * it with the given style classes.
+   *
+   * @param styleClasses the style classes, cannot be {@code null} but can be empty
+   * @return a fluent builder, never {@code null}
+   * @throws NullPointerException if any argument is {@code null}
+   * @see javafx.scene.control.MenuBar
+   */
+  default MenuBarBuilder menuBar(String... styleClasses) {
+    return new MenuBarBuilder(styleClasses);
   }
 
   /**

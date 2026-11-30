@@ -1,8 +1,8 @@
 /**
- * Fluent builders for constructing JavaFX controls, layout panes, shapes, scenes and stylesheets.
+ * Fluent builders for constructing JavaFX controls, layout panes, shapes, menus, scenes and stylesheets.
  * <p>
  * This package provides a set of fluent builders for constructing JavaFX controls,
- * layout panes, shapes, and scenes. The builders allow for:
+ * layout panes, shapes, menus, and scenes. The builders allow for:
  * <ul>
  *   <li>Declarative scene graph construction without manually managing node variables.</li>
  *   <li>Automatic integration with {@link org.int4.fx.values.model.WritableModel} instances for

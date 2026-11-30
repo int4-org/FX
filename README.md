@@ -87,6 +87,31 @@ ResizablePane form = FX.vbox("form")
 
 Here the `VBox` is wrapped in a scroll pane, which is then wrapped in a resizable pane. The final `build()` returns the outermost node. Decorator builders derive their visibility and managed state from the wrapped content, so the wrapper disappears when its content does. They do not expose content or visibility configuration; style and wrapper-specific options are set on the returned builder.
 
+### Menus
+
+`MenuBar` is a normal control, while `Menu` and `MenuItem` are not nodes. Their
+builders are used through the menu-specific `items(...)` and `menus(...)` methods:
+
+```java
+MenuBar menuBar = FX.menuBar("main")
+    .menus(
+        FX.menu().text("_File").items(
+            FX.menuItem().text("Open")
+                .accelerator(new KeyCodeCombination(KeyCode.O, KeyCombination.CONTROL_DOWN))
+                .onAction(e -> open()),
+            new SeparatorMenuItem(),
+            FX.menuItem().text("Exit").onAction(e -> exit())
+        )
+    )
+    .build();
+```
+
+Menu item builders support text, graphics, actions, accelerators, mnemonics,
+visibility, enablement and style classes. Plain JavaFX `Menu` and `MenuItem`
+instances -- such as the separator above -- can be mixed with builders in
+`items(...)`. A `MenuBar` can be placed with any node builder, for example as the
+`top` of a `BorderPane`.
+
 ## Flex Layout
 
 The `fx-layout` module provides `Flex`, a row/column container whose orientation can be changed at runtime. It supports `Priority.ALWAYS` growth, spacing, and alignment.
