@@ -40,7 +40,7 @@ public final class GridPaneBuilder extends AbstractPaneBuilder<GridPane, GridPan
    * Adds a row of nodes to the grid.
    *
    * @param nodes the nodes or other supported objects to add in the row, with {@code null} elements
-   *   skipped; the array cannot be {@code null}
+   *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}
    * @return the fluent builder, never {@code null}
    * @throws NullPointerException if the nodes array is {@code null}
    * @see GridPane#addRow(int, javafx.scene.Node...)

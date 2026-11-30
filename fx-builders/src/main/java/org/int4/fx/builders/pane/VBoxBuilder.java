@@ -26,7 +26,7 @@ public final class VBoxBuilder extends AbstractPaneBuilder<VBox, VBoxBuilder> {
    * Configures the vbox with the given nodes.
    *
    * @param nodes the nodes or other supported objects to add, with {@code null} elements
-   *   skipped; the array cannot be {@code null}
+   *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}
    * @return the fluent builder, never {@code null}
    * @throws NullPointerException if the nodes array is {@code null}
    * @see VBox#getChildren()
@@ -41,7 +41,7 @@ public final class VBoxBuilder extends AbstractPaneBuilder<VBox, VBoxBuilder> {
    * Creates the vbox with the given nodes.
    *
    * @param nodes the nodes or other supported objects to add, with {@code null} elements
-   *   skipped; the array cannot be {@code null}
+   *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}
    * @return the created node, never {@code null}
    * @throws NullPointerException if the nodes array is {@code null}
    * @see VBox#getChildren()

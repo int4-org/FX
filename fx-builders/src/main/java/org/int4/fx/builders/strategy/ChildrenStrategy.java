@@ -13,7 +13,8 @@ import org.int4.fx.builders.context.BuildStrategy;
  * <p>
  * Implementations are responsible for transforming the builder-provided
  * children into JavaFX {@link Node}s and applying them to the constructed
- * parent node.
+ * parent node. The base strategy skips {@code null} elements; custom
+ * strategies decide how {@code null} values are handled.
  */
 public interface ChildrenStrategy extends BuildStrategy<ChildrenStrategy> {
 
