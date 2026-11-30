@@ -335,6 +335,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
   }
 
   /**
+   * Sets {@link Node#onMouseEnteredProperty()} on the resulting node, with a
+   * handler that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onMouseEnteredProperty()
+   */
+  public final B onMouseEntered(NodeEventHandler<N, MouseEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnMouseEntered(e -> eventHandler.handle(n, e)));
+  }
+
+  /**
    * Sets {@link Node#onMouseExitedProperty()} on the resulting node.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
@@ -346,6 +361,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
     Objects.requireNonNull(eventHandler, "eventHandler");
 
     return apply(n -> n.setOnMouseExited(eventHandler));
+  }
+
+  /**
+   * Sets {@link Node#onMouseExitedProperty()} on the resulting node, with a
+   * handler that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onMouseExitedProperty()
+   */
+  public final B onMouseExited(NodeEventHandler<N, MouseEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnMouseExited(e -> eventHandler.handle(n, e)));
   }
 
   /**
@@ -363,6 +393,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
   }
 
   /**
+   * Sets {@link Node#onMouseClickedProperty()} on the resulting node, with a
+   * handler that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onMouseClickedProperty()
+   */
+  public final B onMouseClicked(NodeEventHandler<N, MouseEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnMouseClicked(e -> eventHandler.handle(n, e)));
+  }
+
+  /**
    * Sets {@link Node#onMousePressedProperty()} on the resulting node.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
@@ -374,6 +419,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
     Objects.requireNonNull(eventHandler, "eventHandler");
 
     return apply(n -> n.setOnMousePressed(eventHandler));
+  }
+
+  /**
+   * Sets {@link Node#onMousePressedProperty()} on the resulting node, with a
+   * handler that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onMousePressedProperty()
+   */
+  public final B onMousePressed(NodeEventHandler<N, MouseEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnMousePressed(e -> eventHandler.handle(n, e)));
   }
 
   /**
@@ -391,6 +451,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
   }
 
   /**
+   * Sets {@link Node#onMouseReleasedProperty()} on the resulting node, with a
+   * handler that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onMouseReleasedProperty()
+   */
+  public final B onMouseReleased(NodeEventHandler<N, MouseEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnMouseReleased(e -> eventHandler.handle(n, e)));
+  }
+
+  /**
    * Sets {@link Node#onScrollProperty()} on the resulting node.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
@@ -402,6 +477,21 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
     Objects.requireNonNull(eventHandler, "eventHandler");
 
     return apply(n -> n.setOnScroll(eventHandler));
+  }
+
+  /**
+   * Sets {@link Node#onScrollProperty()} on the resulting node, with a handler
+   * that also receives the node.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see Node#onScrollProperty()
+   */
+  public final B onScroll(NodeEventHandler<N, ScrollEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(n -> n.setOnScroll(e -> eventHandler.handle(n, e)));
   }
 
   /**

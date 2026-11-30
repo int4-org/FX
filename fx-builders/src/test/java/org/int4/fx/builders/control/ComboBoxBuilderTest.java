@@ -3,10 +3,12 @@ package org.int4.fx.builders.control;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Window;
@@ -186,5 +188,18 @@ class ComboBoxBuilderTest extends FXTest {
     Broadcasts.broadcast(control, WindowEvent.showing(window));
 
     assertThat(control.getItems()).containsExactly("x", "y", "z");
+  }
+
+  @Test
+  void shouldProvideNodeAwareActionHandler() {
+    AtomicReference<ComboBox<?>> observed = new AtomicReference<>();
+
+    ComboBox<?> control = new ComboBoxBuilder.Raw()
+      .onAction((node, event) -> observed.set(node))
+      .build();
+
+    control.getOnAction().handle(Mockito.mock(ActionEvent.class));
+
+    assertThat(observed.get()).isSameAs(control);
   }
 }

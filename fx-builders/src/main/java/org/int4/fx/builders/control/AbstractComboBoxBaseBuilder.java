@@ -8,6 +8,7 @@ import javafx.event.EventHandler;
 import javafx.scene.control.ComboBoxBase;
 
 import org.int4.fx.builders.common.AbstractControlBuilder;
+import org.int4.fx.builders.common.NodeEventHandler;
 import org.int4.fx.builders.strategy.TextStrategy;
 
 /**
@@ -54,5 +55,20 @@ public abstract class AbstractComboBoxBaseBuilder<C extends ComboBoxBase<?>, B e
     Objects.requireNonNull(eventHandler, "eventHandler");
 
     return apply(c -> c.setOnAction(eventHandler));
+  }
+
+  /**
+   * Sets the action handler invoked when the selected value changes, with a
+   * handler that also receives the control.
+   *
+   * @param eventHandler the event handler to set, cannot be {@code null}
+   * @return the fluent builder, never {@code null}
+   * @throws NullPointerException if {@code eventHandler} is {@code null}
+   * @see ComboBoxBase#setOnAction(EventHandler)
+   */
+  public final B onAction(NodeEventHandler<C, ActionEvent> eventHandler) {
+    Objects.requireNonNull(eventHandler, "eventHandler");
+
+    return apply(c -> c.setOnAction(e -> eventHandler.handle(c, e)));
   }
 }
