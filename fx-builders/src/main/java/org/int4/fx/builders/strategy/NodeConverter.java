@@ -1,9 +1,7 @@
 package org.int4.fx.builders.strategy;
 
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Tooltip;
 
 import org.int4.fx.builders.context.BuildContexts;
 
@@ -18,13 +16,7 @@ class NodeConverter {
 
         yield label;
       }
-      default -> {
-        Button b = new Button("Unknown Element");
-
-        b.setTooltip(new Tooltip("Unsupported child element:\n" + content));
-
-        yield b;
-      }
+      default -> throw new IllegalArgumentException("Unsupported child element: " + content);
     };
   }
 }

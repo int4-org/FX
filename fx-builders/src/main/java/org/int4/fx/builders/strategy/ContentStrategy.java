@@ -47,6 +47,7 @@ public interface ContentStrategy extends BuildStrategy<ContentStrategy> {
    * @param setter a consumer that applies the resolved content node to the parent,
    *   cannot be {@code null}
    * @throws NullPointerException if any argument is {@code null}
+   * @throws IllegalArgumentException if the content cannot be converted to a {@link Node}
    */
   void apply(Node node, Object content, Consumer<Node> setter);
 }

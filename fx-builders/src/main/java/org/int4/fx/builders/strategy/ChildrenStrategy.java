@@ -54,6 +54,7 @@ public interface ChildrenStrategy extends BuildStrategy<ChildrenStrategy> {
    * @param setter a consumer that applies the resolved children to the parent
    *   node, cannot be {@code null}
    * @throws NullPointerException if any argument is {@code null}
+   * @throws IllegalArgumentException if a value cannot be converted to a {@link Node}
    */
   void apply(Node node, List<Object> inputChildren, Consumer<List<Node>> setter);
 }
