@@ -99,7 +99,7 @@ MenuBar menuBar = FX.menuBar("main")
             FX.menuItem().text("Open")
                 .accelerator(new KeyCodeCombination(KeyCode.O, KeyCombination.CONTROL_DOWN))
                 .onAction(e -> open()),
-            new SeparatorMenuItem(),
+            FX.separatorMenuItem(),
             FX.menuItem().text("Exit").onAction(e -> exit())
         )
     )
@@ -107,10 +107,13 @@ MenuBar menuBar = FX.menuBar("main")
 ```
 
 Menu item builders support text, graphics, actions, accelerators, mnemonics,
-visibility, enablement and style classes. Plain JavaFX `Menu` and `MenuItem`
-instances -- such as the separator above -- can be mixed with builders in
-`items(...)`. A `MenuBar` can be placed with any node builder, for example as the
-`top` of a `BorderPane`.
+visibility, enablement and style classes. `FX.checkMenuItem(...)` adds a
+selected state, optionally backed by a `BooleanModel`; `FX.radioMenuItem(...)`
+creates radio items that can be grouped with a `ToggleGroup`; and
+`FX.customMenuItem(...)` embeds a node as its content. `FX.separatorMenuItem()`
+creates separators. Plain JavaFX `Menu` and `MenuItem` instances can still be
+mixed with builders in `items(...)`. A `MenuBar` can be placed with any node
+builder, for example as the `top` of a `BorderPane`.
 
 ## Flex Layout
 
