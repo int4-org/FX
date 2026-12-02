@@ -1,10 +1,10 @@
 package org.int4.fx.core.event;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import org.int4.fx.core.util.Template;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ValidationEventTest {
   private static final Template TEMPLATE = Template.of("test.key");

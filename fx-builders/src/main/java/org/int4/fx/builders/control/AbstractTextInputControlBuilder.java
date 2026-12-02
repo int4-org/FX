@@ -9,6 +9,7 @@ import javafx.beans.property.StringProperty;
 import javafx.scene.control.TextInputControl;
 
 import org.int4.fx.builders.common.AbstractControlBuilder;
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.builders.strategy.TextStrategy;
 import org.int4.fx.core.util.RawValue;
 import org.int4.fx.values.domain.Domain;
@@ -17,7 +18,6 @@ import org.int4.fx.values.model.IntegerModel;
 import org.int4.fx.values.model.LongModel;
 import org.int4.fx.values.model.StringModel;
 import org.int4.fx.values.model.WritableModel;
-import org.int4.fx.builders.internal.ModelLinker;
 
 /**
  * Base builder for {@link TextInputControl} instances.

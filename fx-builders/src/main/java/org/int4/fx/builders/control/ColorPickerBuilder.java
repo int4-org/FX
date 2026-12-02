@@ -6,8 +6,8 @@ import javafx.beans.property.Property;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.paint.Color;
 
-import org.int4.fx.values.model.WritableModel;
 import org.int4.fx.builders.internal.ModelLinker;
+import org.int4.fx.values.model.WritableModel;
 
 /**
  * Builder for {@link ColorPicker} instances.

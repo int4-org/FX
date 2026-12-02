@@ -3,13 +3,13 @@ package org.int4.fx.builders.control;
 import javafx.scene.Scene;
 import javafx.scene.control.Slider;
 
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.model.IntegerModel;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.int4.fx.builders.internal.ModelLinker;
 
 public class SliderControlTest extends ControlBuilderTest {
   private IntegerModel model = IntegerModel.of(50, Domain.bounded(0, 100));

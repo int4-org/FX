@@ -7,8 +7,8 @@ import java.util.function.Consumer;
 import javafx.collections.ListChangeListener;
 import javafx.util.Subscription;
 
-import org.int4.fx.values.domain.DomainSource;
 import org.int4.fx.values.domain.Domain;
+import org.int4.fx.values.domain.DomainSource;
 import org.int4.fx.values.domain.Edit;
 import org.int4.fx.values.domain.ListEditor;
 import org.junit.jupiter.api.Test;

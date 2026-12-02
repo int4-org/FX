@@ -14,9 +14,9 @@ import org.int4.fx.values.domain.DomainSources;
  * <p>
  * There are three ways to read the value from the model:
  * <ul>
- *   <li>{@link #getRawValue()} – returns the stored value unconditionally.</li>
- *   <li>{@link #getValue()} – returns the value if the model is valid and applicable, otherwise {@code null}.</li>
- *   <li>{@link #get()} – returns the value if valid; returns {@code null} if not applicable;
+ *   <li>{@link #getRawValue()} - returns the stored value unconditionally.</li>
+ *   <li>{@link #getValue()} - returns the value if the model is valid and applicable, otherwise {@code null}.</li>
+ *   <li>{@link #get()} - returns the value if valid; returns {@code null} if not applicable;
  *       throws {@link InvalidValueException} if the value is invalid.</li>
  * </ul>
  * Typically, {@link #get()} is used when manipulating the model directly for business logic,

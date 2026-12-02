@@ -19,11 +19,11 @@ package org.int4.fx.values.domain;
  * <p>Example:</p>
  * <pre>
  * Domain: {10, 20, 30, 40}
- * step(0, 0)  → 0        (unchanged)
- * step(0, 1)  → 10       (snap counts as first step)
- * step(10, 1) → 20       (normal step)
- * step(22, 1) → 20       (snap first, counts as step)
- * step(22, 2) → 30       (snap first, then one step)
+ * step(0, 0)  -> 0        (unchanged)
+ * step(0, 1)  -> 10       (snap counts as first step)
+ * step(10, 1) -> 20       (normal step)
+ * step(22, 1) -> 20       (snap first, counts as step)
+ * step(22, 2) -> 30       (snap first, then one step)
  * </pre>
  *
  * @param <T> the type of values in the domain

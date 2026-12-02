@@ -32,10 +32,10 @@ import static org.int4.fx.builders.CoreFX.FX;
  * customized or overridden using standard CSS. The marker has a layered structure:
  * <pre>
  * .validation-marker-pane
- *   └── .overlay
- *       └── .marker (scaled via -fx-font)
- *           ├── .background
- *           └── .foreground
+ *   +-- .overlay
+ *       +-- .marker (scaled via -fx-font)
+ *           +-- .background
+ *           +-- .foreground
  * </pre>
  *
  * <h3>Key Style Classes</h3>

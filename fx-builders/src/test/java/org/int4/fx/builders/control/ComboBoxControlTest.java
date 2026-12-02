@@ -3,13 +3,13 @@ package org.int4.fx.builders.control;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.model.ChoiceModel;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.int4.fx.builders.internal.ModelLinker;
 
 public class ComboBoxControlTest extends ControlBuilderTest {
   private ChoiceModel<String> model = ChoiceModel.withInitial("C", "A", "B", "C", "D", "E");

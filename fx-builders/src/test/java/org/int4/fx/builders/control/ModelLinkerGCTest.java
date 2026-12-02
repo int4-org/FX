@@ -7,13 +7,12 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.stage.Window;
 
-import org.mockito.Mockito;
-
 import org.int4.fx.builders.common.SceneBuilder;
 import org.int4.fx.builders.event.WindowEvent;
 import org.int4.fx.scene.event.Broadcasts;
 import org.int4.fx.values.model.BooleanModel;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

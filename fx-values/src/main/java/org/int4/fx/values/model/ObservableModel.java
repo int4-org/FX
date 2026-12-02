@@ -22,7 +22,7 @@ import org.int4.fx.core.util.Template;
  * <p>
  * <strong>Value semantics:</strong>
  * <ul>
- *   <li>{@link #getValue()} returns the model’s semantic value.</li>
+ *   <li>{@link #getValue()} returns the model's semantic value.</li>
  *   <li>{@code null} may be returned either because:
  *     <ul>
  *       <li>the model is not applicable, or</li>

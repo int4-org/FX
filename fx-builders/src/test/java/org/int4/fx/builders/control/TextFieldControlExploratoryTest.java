@@ -16,6 +16,7 @@ import org.int4.common.test.explorer.Action;
 import org.int4.common.test.explorer.Assertion;
 import org.int4.common.test.explorer.Explorable;
 import org.int4.common.test.explorer.ExploratoryTestRunner;
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.core.util.RawValue;
 import org.int4.fx.core.util.Template;
 import org.int4.fx.values.domain.Domain;
@@ -27,7 +28,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
-import org.int4.fx.builders.internal.ModelLinker;
 
 public class TextFieldControlExploratoryTest extends ControlBuilderTest {
 

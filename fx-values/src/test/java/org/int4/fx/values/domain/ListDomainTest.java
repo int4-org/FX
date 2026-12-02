@@ -6,8 +6,8 @@ import java.util.List;
 
 import javafx.util.Subscription;
 
-import org.int4.fx.values.domain.Edit.IndexedChange;
 import org.int4.fx.values.domain.DomainSource.DomainTransition;
+import org.int4.fx.values.domain.Edit.IndexedChange;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

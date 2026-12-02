@@ -5,11 +5,11 @@
  * strong validity constraints, reactive observability, and optional UI-oriented
  * views. It is organized around three main concerns:
  * <ul>
- *   <li><strong>Domains</strong> – read-only views and constraints for values,
+ *   <li><strong>Domains</strong> - read-only views and constraints for values,
  *       supporting transformations, normalization, stepping, and indexing.
  *       Key types include {@link org.int4.fx.values.domain.Domain} and
  *       {@link org.int4.fx.values.domain.View}.</li>
- *   <li><strong>Models</strong> – mutable, observable holders of values that
+ *   <li><strong>Models</strong> - mutable, observable holders of values that
  *       expose validity, applicability, and domain semantics. Typical models
  *       include {@link org.int4.fx.values.model.BooleanModel},
  *       {@link org.int4.fx.values.model.IntegerModel},

@@ -10,14 +10,14 @@
  * <p>
  * The following pseudo-classes are applied by the builders:
  * <ul>
- *   <li><strong>{@code :invalid}</strong> – set when the bound model is currently
+ *   <li><strong>{@code :invalid}</strong> - set when the bound model is currently
  *       invalid according to its domain. This pseudo-class is cleared when the
  *       model becomes valid again.</li>
- *   <li><strong>{@code :touched}</strong> – set when the user has interacted with
+ *   <li><strong>{@code :touched}</strong> - set when the user has interacted with
  *       the control (for example by modifying its value). This flag is not
  *       automatically cleared and can be used to distinguish pristine controls
  *       from those that have received user input.</li>
- *   <li><strong>{@code :dirty}</strong> – set while the control contains user
+ *   <li><strong>{@code :dirty}</strong> - set while the control contains user
  *       modifications that have not yet been committed back to the model.
  *       The flag is cleared when the value is committed, typically on focus loss
  *       or an explicit commit event.</li>

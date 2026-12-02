@@ -4,6 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Spinner;
 
 import org.int4.common.collection.Immutable;
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.core.util.RawValue;
 import org.int4.fx.core.util.Template;
 import org.int4.fx.values.domain.Domain;
@@ -13,7 +14,6 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import org.int4.fx.builders.internal.ModelLinker;
 
 public class SpinnerControlTest extends ControlBuilderTest {
   private IntegerModel model = IntegerModel.of(50, Domain.bounded(0, 100));

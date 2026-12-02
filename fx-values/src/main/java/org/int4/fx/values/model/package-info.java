@@ -20,8 +20,8 @@
  * </ul>
  * <p>
  * Each model is associated with a {@link org.int4.fx.values.domain.Domain}
- * describing the set of permitted values. Models distinguish between values 
- * that are temporarily irrelevant (non-applicable) and values that may be 
+ * describing the set of permitted values. Models distinguish between values
+ * that are temporarily irrelevant (non-applicable) and values that may be
  * transformed while preserving applicability semantics.
  * <p>
  * Models expose multiple access patterns:

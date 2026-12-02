@@ -15,6 +15,7 @@ import javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory;
 import javafx.scene.control.SpinnerValueFactory.ListSpinnerValueFactory;
 
 import org.int4.fx.builders.common.AbstractControlBuilder;
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.core.util.RawValue;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.domain.IndexedView;
@@ -23,7 +24,6 @@ import org.int4.fx.values.model.DoubleModel;
 import org.int4.fx.values.model.IntegerModel;
 import org.int4.fx.values.model.LongModel;
 import org.int4.fx.values.model.WritableModel;
-import org.int4.fx.builders.internal.ModelLinker;
 
 /**
  * Abstract base builder for {@link Spinner} instances.

@@ -4,6 +4,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+import org.int4.fx.builders.internal.ModelLinker;
 import org.int4.fx.values.domain.Domain;
 import org.int4.fx.values.model.Model;
 import org.junit.jupiter.api.Nested;
@@ -11,7 +12,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
-import org.int4.fx.builders.internal.ModelLinker;
 
 public abstract class AbstractTextFieldBuilderTest<D, M extends Model<D>> extends ControlBuilderTest {
   record Values<T>(T initialValid, T valid, T invalid) {}

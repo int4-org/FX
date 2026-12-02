@@ -14,9 +14,9 @@ import java.util.function.Consumer;
  * This interface is sealed and implemented by three distinct records, each
  * representing a specific state of a value within a model:
  * <ul>
- *   <li>{@link Valid} – a successfully parsed value that satisfies domain constraints.</li>
- *   <li>{@link Invalid} – a successfully parsed value that violates domain constraints.</li>
- *   <li>{@link Incompatible} – a failure to parse or convert an input value.</li>
+ *   <li>{@link Valid} - a successfully parsed value that satisfies domain constraints.</li>
+ *   <li>{@link Invalid} - a successfully parsed value that violates domain constraints.</li>
+ *   <li>{@link Incompatible} - a failure to parse or convert an input value.</li>
  * </ul>
  * <p>
  * Only {@code Valid} and {@code Invalid} contain a value. {@code Incompatible}

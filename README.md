@@ -350,7 +350,7 @@ scene.getStylesheets().add(StyleSheets.inline(
     .root {
         -fx-padding: 1em;
     }
-    
+
     Button {
         -fx-background-color: lightblue;
     }
@@ -364,14 +364,14 @@ Key characteristics:
 * Uses UTF-8 base64 encoding so JavaFX can load the stylesheet as a URL.
 * Can be added anywhere a standard stylesheet URL is accepted (e.g. `Scene#getStylesheets()`).
 
-This is particularly useful for small, control-specific stylesheets provided via 
+This is particularly useful for small, control-specific stylesheets provided via
 `getUserAgentStylesheet()`, where shipping a separate resource file would be cumbersome.
 
 ## Combined Example: Models, Domains, and Fluent UI
 
-The following example demonstrates how to combine value models with builders and 
-observable utilities to construct a fully reactive JavaFX UI. It uses the FXFlow 
-builders for fluent layout and control creation, `Observe` for combining observable 
+The following example demonstrates how to combine value models with builders and
+observable utilities to construct a fully reactive JavaFX UI. It uses the FXFlow
+builders for fluent layout and control creation, `Observe` for combining observable
 values, and Models to enforce domains and validation.
 
 > This example can be found in the fx-samples module as ModelSampleApplication.java.

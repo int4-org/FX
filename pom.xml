@@ -201,6 +201,50 @@
 
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.6.0</version>
+
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>14.5.0</version>
+          </dependency>
+        </dependencies>
+
+        <configuration>
+          <configLocation>${maven.multiModuleProjectDirectory}/checkstyle.xml</configLocation>
+          <violationSeverity>warning</violationSeverity>
+
+          <!-- resources are covered by <includes> below; leaving this on makes
+               the plugin scan every resource dir for **/*.properties -->
+          <includeResources>false</includeResources>
+          <includeTestResources>false</includeTestResources>
+          <failOnViolation>true</failOnViolation>
+
+          <!-- widen beyond the default compile source roots so resource and
+               doc files are seen by the file level checks too -->
+          <sourceDirectories>
+            <sourceDirectory>${project.basedir}</sourceDirectory>
+          </sourceDirectories>
+
+          <includes>**/*.java,**/*.xml,**/*.css,**/*.scss,**/*.properties,**/*.yaml,**/*.yml,**/*.json,**/*.md,**/*.markdown,**/*.txt,**/*.fxml</includes>
+          <excludes>**/target/**,**/.git/**,**/experimental/**</excludes>
+        </configuration>
+
+        <executions>
+          <execution>
+            <id>checkstyle</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.10.1</version>
         <configuration>
