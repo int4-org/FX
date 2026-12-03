@@ -11,5 +11,5 @@ target
 # exclude any path that includes experimental
 **/experimental/
 
-# exclude experimental module
-/fx-experimental/
+# exclude files not to check-in
+AGENTS.md
