@@ -77,7 +77,7 @@ public class TextFieldBuilderTest  {
   @Nested
   class DoubleTests {
 
-    static abstract class AbstractDoubleTextFieldBuilderTest extends AbstractTextFieldBuilderTest<Double, DoubleModel> {
+    abstract static class AbstractDoubleTextFieldBuilderTest extends AbstractTextFieldBuilderTest<Double, DoubleModel> {
       @Override
       protected DoubleModel createModel() {
         return DoubleModel.of(5.0, Domain.bounded(0, 10, 0.1));
@@ -100,7 +100,7 @@ public class TextFieldBuilderTest  {
     }
 
     @Nested
-    class _1 extends AbstractDoubleTextFieldBuilderTest {
+    class Sub1 extends AbstractDoubleTextFieldBuilderTest {
       @Override
       protected Values<String> notNormalizedControlValues() {
         return new Values<>("5.0", "6.500", "text");  // invalid value results in null when parsing
@@ -108,7 +108,7 @@ public class TextFieldBuilderTest  {
     }
 
     @Nested
-    class _2 extends AbstractDoubleTextFieldBuilderTest {
+    class Sub2 extends AbstractDoubleTextFieldBuilderTest {
       @Override
       protected Values<String> notNormalizedControlValues() {
         return new Values<>("5.0", "6.500", "1.text");  // invalid value results in incomplete parse of "1"

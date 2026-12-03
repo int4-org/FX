@@ -69,9 +69,9 @@ public interface ChoiceModel<T> extends ObjectModel<T> {
   /**
    * Creates a choice model with the given initial value and domain.
    *
+   * @param <T> the value type
    * @param initialValue the initial selected value, may be {@code null} if the domain allows
    * @param domain the domain of allowed values, cannot be {@code null}
-   * @param <T> the value type
    * @return a new choice model with the supplied initial value and domain
    * @throws NullPointerException if {@code domain} is {@code null}
    */
@@ -83,9 +83,9 @@ public interface ChoiceModel<T> extends ObjectModel<T> {
    * Creates a choice model with the given initial value, backed by the supplied
    * domain source.
    *
+   * @param <T> the value type
    * @param initialValue the initial selected value, may be {@code null} if the source's domain allows
    * @param source the domain source, cannot be {@code null}
-   * @param <T> the value type
    * @return a new choice model, never {@code null}
    * @throws NullPointerException if {@code source} is {@code null}
    */

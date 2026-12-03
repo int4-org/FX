@@ -110,10 +110,10 @@ public class Broadcasts {
   /**
    * Removes a previously registered broadcast handler from the given node.
    *
+   * @param <T> the concrete event type
    * @param node the node from which to remove the handler, cannot be {@code null}
    * @param type the broadcast type the handler was registered for, cannot be {@code null}
    * @param handler the handler to remove, cannot be {@code null}
-   * @param <T> the concrete event type
    * @throws NullPointerException if any argument is {@code null}
    */
   public static <T extends BroadcastEvent> void removeHandler(Node node, BroadcastType<T> type, BroadcastHandler<T> handler) {

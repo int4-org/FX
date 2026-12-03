@@ -9,7 +9,7 @@ interface Snapper {
    * A default snapper for 1.0 scaling.
    */
   static final Snapper DEFAULT = new Snapper() {
-    private static double EPSILON = 1e-6;
+    private static final double EPSILON = 1e-6;
 
     @Override
     public double snapPositionX(double value) {
@@ -84,7 +84,7 @@ interface Snapper {
 
   static Snapper createSnapper(RenderScaleContext context) {
     return Cache.INSTANCES.computeIfAbsent(context, _ -> new Snapper() {
-      private static double EPSILON = 1e-6;
+      private static final double EPSILON = 1e-6;
 
       final double ssx = context.snapScaleX();
       final double ssy = context.snapScaleY();

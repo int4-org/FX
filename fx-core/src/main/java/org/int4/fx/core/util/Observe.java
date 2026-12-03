@@ -52,10 +52,10 @@ public class Observe {
    * The resulting builder can construct lazily evaluated derived
    * observables based on both dependencies.
    *
-   * @param a the first observable value, cannot be {@code null}
-   * @param b the second observable value, cannot be {@code null}
    * @param <A> type of the first value
    * @param <B> type of the second value
+   * @param a the first observable value, cannot be {@code null}
+   * @param b the second observable value, cannot be {@code null}
    * @return a builder for constructing derived two-value observables, never {@code null}
    * @throws NullPointerException when any argument is {@code null}
    */
@@ -69,12 +69,12 @@ public class Observe {
    * The resulting builder can define derived observables that depend on
    * all three inputs and compute lazily.
    *
-   * @param a the first observable value, cannot be {@code null}
-   * @param b the second observable value, cannot be {@code null}
-   * @param c the third observable value, cannot be {@code null}
    * @param <A> type of the first value
    * @param <B> type of the second value
    * @param <C> type of the third value
+   * @param a the first observable value, cannot be {@code null}
+   * @param b the second observable value, cannot be {@code null}
+   * @param c the third observable value, cannot be {@code null}
    * @return a builder for constructing derived three-value observables, never {@code null}
    * @throws NullPointerException when any argument is {@code null}
    */
@@ -88,14 +88,14 @@ public class Observe {
    * The resulting builder constructs lazily evaluated observables based
    * on all four dependencies.
    *
-   * @param a the first observable value, cannot be {@code null}
-   * @param b the second observable value, cannot be {@code null}
-   * @param c the third observable value, cannot be {@code null}
-   * @param d the fourth observable value, cannot be {@code null}
    * @param <A> type of the first value
    * @param <B> type of the second value
    * @param <C> type of the third value
    * @param <D> type of the fourth value
+   * @param a the first observable value, cannot be {@code null}
+   * @param b the second observable value, cannot be {@code null}
+   * @param c the third observable value, cannot be {@code null}
+   * @param d the fourth observable value, cannot be {@code null}
    * @return a builder for constructing derived four-value observables, never {@code null}
    * @throws NullPointerException when any argument is {@code null}
    */

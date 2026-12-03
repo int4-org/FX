@@ -297,7 +297,7 @@ public abstract class SpinnerBuilder<C extends Spinner<?>, B extends SpinnerBuil
     }
   }
 
-  private static abstract class SimpleValueFactory<U> extends SpinnerValueFactory<U> {
+  private abstract static class SimpleValueFactory<U> extends SpinnerValueFactory<U> {
     @Override
     public void decrement(int steps) {
       increment(-steps);

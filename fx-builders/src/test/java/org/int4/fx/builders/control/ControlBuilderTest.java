@@ -13,6 +13,6 @@ public class ControlBuilderTest extends FXTest {
   protected static final Set<PseudoClass> ALL = Set.of(INVALID, TOUCHED, DIRTY);
 
   static {
-    ModelLinker.RESPOND_TO_TEST_FOCUS_EVENT = true;
+    ModelLinker.respondToTestFocusEvent = true;
   }
 }

@@ -80,7 +80,7 @@ public final class ModelLinker<N extends Node, T> {
    * Enables handling of {@link TestFocusEvent}s. Intended for tests only, which
    * use it to simulate focus changes without a real focus owner.
    */
-  public static boolean RESPOND_TO_TEST_FOCUS_EVENT;
+  public static boolean respondToTestFocusEvent;
 
   private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
   private static final PseudoClass TOUCHED = PseudoClass.getPseudoClass("touched");
@@ -318,7 +318,7 @@ public final class ModelLinker<N extends Node, T> {
       }
     });
 
-    if(RESPOND_TO_TEST_FOCUS_EVENT) {
+    if(respondToTestFocusEvent) {
       node.addEventHandler(TestFocusEvent.MODIFY, e -> {
         if(subscriptionsActive()) {
           focusChanged(e.focused);

@@ -114,7 +114,7 @@ abstract class AbstractChildLayout extends AbstractLayout {
     }
   }
 
-  static abstract class AbstractHorizontalContext<C extends Context<?>> implements Context<C> {
+  abstract static class AbstractHorizontalContext<C extends Context<?>> implements Context<C> {
     private final RenderScaleContext renderScaleContext;
     private final Snapper snapper;
 
@@ -195,7 +195,7 @@ abstract class AbstractChildLayout extends AbstractLayout {
     }
   }
 
-  static abstract class AbstractVerticalContext<C extends Context<?>> implements Context<C> {
+  abstract static class AbstractVerticalContext<C extends Context<?>> implements Context<C> {
     private final RenderScaleContext renderScaleContext;
     private final Snapper snapper;
 
