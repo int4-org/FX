@@ -9,32 +9,37 @@
   <!-- extensions the plugin is allowed to hand to the file level checks -->
   <property name="fileExtensions" value="java, xml, css, scss, fxml, properties, yaml, yml, json, md, markdown, txt"/>
 
-  <!-- Hidden files and folders are not part of the project, except .github.
-       The plugin passes them, so drop them here before any check runs. -->
+  <!-- hidden files and folders are not part of the project, except .github -->
   <module name="BeforeExecutionExclusionFileFilter">
     <property name="fileNamePattern" value=".*[\\/]\.(?!github[\\/])[^\\/]+.*"/>
   </module>
 
-  <!-- LF only. Reports every CR or CRLF line ending with its line number. -->
+  <!-- LF only, no CR or CRLF -->
   <module name="LineEnding">
     <property name="lineEnding" value="lf"/>
   </module>
 
-  <!-- No trailing spaces or tabs. -->
+  <!-- no trailing spaces or tabs -->
   <module name="RegexpSingleline">
     <property name="format" value="[ \t]+$"/>
     <property name="message" value="Trailing whitespace."/>
   </module>
 
-  <!-- ASCII only for source files. -->
+  <!-- ASCII only for source files -->
   <module name="RegexpSingleline">
     <property name="fileExtensions" value="java, xml, css, scss, fxml"/>
     <property name="format" value="[^\x00-\x7F]"/>
     <property name="message" value="Non-ASCII character."/>
   </module>
 
+  <!-- tabs are not allowed; indentation uses spaces -->
+  <module name="FileTabCharacter">
+    <property name="eachLine" value="true"/>
+    <property name="fileExtensions" value="java, xml, css, scss, fxml, properties, yaml, yml, json"/>
+  </module>
+
   <module name="TreeWalker">
-    <!-- Import reading order: alphabetical root packages, one blank line between groups, static imports last and sorted. -->
+    <!-- alphabetical root packages, blank line between groups, static imports last and sorted -->
     <module name="ImportOrder">
       <property name="groups" value="/^com\./,/^java\./,/^javafx\./,/^javax\./,/^org\./"/>
       <property name="ordered" value="true"/>
@@ -42,8 +47,55 @@
       <property name="option" value="bottom"/>
       <property name="sortStaticImportsAlphabetically" value="true"/>
     </module>
-    <module name="AvoidStarImport"/>
-    <module name="RedundantImport"/>
-    <module name="UnusedImports"/>
+
+    <module name="AvoidStarImport"/> <!-- imports must be single-class, never wildcard -->
+    <module name="RedundantImport"/> <!-- an import must not duplicate another import -->
+    <module name="UnusedImports"/> <!-- an import must be used -->
+    <module name="IllegalImport"/> <!-- no JDK-internal sun.* imports -->
+
+    <module name="OuterTypeFilename"/> <!-- file named after its single public top-level type -->
+    <module name="OneTopLevelClass"/> <!-- at most one top-level type per file -->
+    <module name="EqualsHashCode"/> <!-- overriding equals() also means overriding hashCode() -->
+    <module name="IllegalThrows"/> <!-- no Error, RuntimeException or Throwable in throws -->
+    <module name="UpperEll"/> <!-- long literals use an uppercase suffix: 1L, not 1l -->
+    <module name="ArrayTypeStyle"/> <!-- array brackets belong to the type: String[] args -->
+    <module name="NeedBraces"/> <!-- braces around every if/else/for/while/do body -->
+    <!-- blocks contain a statement or a comment; documented empty loops are allowed -->
+    <module name="EmptyBlock">
+      <property name="option" value="text"/>
+    </module>
+    <module name="ModifierOrder"/> <!-- modifiers follow the JLS order -->
+    <module name="AnnotationLocation"/> <!-- annotations on their own line above the declaration -->
+
+    <module name="ParenPad"/> <!-- no spaces just inside parentheses: (x), not ( x ) -->
+    <module name="MethodParamPad"/> <!-- no space between a method name and its parameter list: foo() -->
+    <module name="NoWhitespaceBefore"/> <!-- no whitespace before a comma, semicolon or closing parenthesis -->
+    <module name="GenericWhitespace"/> <!-- no space between a type and its type arguments: List<String> -->
+
+    <module name="PackageName"/> <!-- package names are all lowercase -->
+    <module name="TypeName"/> <!-- type names are UpperCamelCase -->
+    <module name="MethodName"/> <!-- method names are camelCase -->
+    <module name="MemberName"/> <!-- fields are camelCase -->
+    <module name="StaticVariableName"/> <!-- non-final static fields are camelCase -->
+    <module name="ParameterName"/> <!-- method and constructor parameters are camelCase -->
+    <module name="LocalVariableName"/> <!-- local variables are camelCase -->
+    <module name="ConstantName"/> <!-- static final fields are UPPER_SNAKE_CASE -->
+    <module name="CatchParameterName"/> <!-- catch parameters are camelCase -->
+    <module name="LambdaParameterName"/> <!-- lambda parameters are camelCase -->
+    <module name="RecordComponentName"/> <!-- record components are camelCase -->
+    <module name="ClassTypeParameterName"/> <!-- class type parameters are a single uppercase letter -->
+    <module name="MethodTypeParameterName"/> <!-- method type parameters are a single uppercase letter -->
+    <module name="InterfaceTypeParameterName"/> <!-- interface type parameters are a single uppercase letter -->
+    <module name="RecordTypeParameterName"/> <!-- record type parameters are a single uppercase letter -->
+
+    <module name="JavadocContentLocation"/> <!-- Javadoc content starts on the line after the opening /** -->
+    <module name="JavadocLeadingAsteriskAlign"/> <!-- leading asterisks in Javadoc line up in a column -->
+    <module name="JavadocMissingWhitespaceAfterAsterisk"/> <!-- every Javadoc line has whitespace between the asterisk and the text -->
+    <module name="InvalidJavadocPosition"/> <!-- Javadoc is attached to a declaration it can document -->
+    <module name="SummaryJavadoc"/> <!-- summary sentences avoid wording like "This method returns" -->
+    <module name="AtclauseOrder"/> <!-- block tags follow the order @param, @return, @throws -->
+    <module name="JavadocParamOrder"/> <!-- @param tags follow the declaration order -->
+    <module name="NonEmptyAtclauseDescription"/> <!-- every block tag has a description -->
+    <module name="RequireEmptyLineBeforeBlockTagGroup"/> <!-- a blank line separates the description from the block tags -->
   </module>
 </module>
