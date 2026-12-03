@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class TextFieldBuilderTest  {
+public class TextFieldBuilderTest {
 
   @Nested
   class IntegerTests extends AbstractTextFieldBuilderTest<Integer, IntegerModel> {
