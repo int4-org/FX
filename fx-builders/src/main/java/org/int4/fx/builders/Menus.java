@@ -14,6 +14,7 @@ import org.int4.fx.builders.menu.CheckMenuItemBuilder;
 import org.int4.fx.builders.menu.CustomMenuItemBuilder;
 import org.int4.fx.builders.menu.MenuBuilder;
 import org.int4.fx.builders.menu.MenuItemBuilder;
+import org.int4.fx.builders.menu.RadioButtonsBuilder;
 import org.int4.fx.builders.menu.RadioMenuItemBuilder;
 
 /**
@@ -66,6 +67,24 @@ public interface Menus {
    */
   default RadioMenuItemBuilder radioMenuItem(String... styleClasses) {
     return new RadioMenuItemBuilder(styleClasses);
+  }
+
+  /**
+   * Creates a builder for a model-backed radio group.
+   * <p>
+   * The options are taken from the model's domain, which must provide an
+   * {@link org.int4.fx.values.domain.IndexedView}. The group contributes a
+   * contiguous block of radio menu items, preceded by a separator unless it is
+   * the first item of the menu. The style classes are added to each radio menu
+   * item in the group.
+   *
+   * @param styleClasses style classes added to each radio item, cannot be {@code null} but can be empty
+   * @return a fluent builder, never {@code null}
+   * @throws NullPointerException if {@code styleClasses} or any element is {@code null}
+   * @see RadioButtonsBuilder
+   */
+  default RadioButtonsBuilder radioButtons(String... styleClasses) {
+    return new RadioButtonsBuilder(styleClasses);
   }
 
   /**

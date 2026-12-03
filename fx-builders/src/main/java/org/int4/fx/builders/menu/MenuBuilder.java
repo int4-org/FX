@@ -31,6 +31,10 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
    * {@link org.int4.fx.builders.strategy.MenuItemsStrategy}.
    * {@code null} elements are passed to the strategy; the base strategy skips them.
    * <p>
+   * A model-backed radio group builder such as {@code FX.radioButtons()}
+   * contributes a contiguous block of items that is updated in place. The
+   * block is preceded by a separator unless it is the first part of the menu.
+   * <p>
    * Values are resolved when the menu is built; a value that cannot be resolved
    * to a menu item causes the build to fail with an
    * {@link IllegalArgumentException}.

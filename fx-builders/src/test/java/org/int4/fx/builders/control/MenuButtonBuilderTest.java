@@ -6,8 +6,11 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.RadioMenuItem;
 
 import org.int4.fx.builders.menu.MenuItemBuilder;
+import org.int4.fx.builders.menu.RadioButtonsBuilder;
+import org.int4.fx.values.model.ChoiceModel;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -32,6 +35,25 @@ class MenuButtonBuilderTest extends FXTest {
       .with(new MenuItemBuilder().text("Open"), new MenuItem("Close"));
 
     assertThat(button.getItems()).extracting(MenuItem::getText).containsExactly("Open", "Close");
+  }
+
+  @Test
+  void shouldSupportModelBackedRadioGroup() {
+    ChoiceModel<String> model = ChoiceModel.withInitial("S", "S", "M", "L");
+
+    MenuButton button = new MenuButtonBuilder().items(
+      new MenuItem("Open"),
+      new RadioButtonsBuilder().model(model)
+    ).build();
+
+    Event.fireEvent(button, new Event(MenuButton.ON_SHOWING));
+
+    assertThat(button.getItems()).hasSize(5);
+    assertThat(((RadioMenuItem)button.getItems().get(4)).isSelected()).isFalse();
+
+    model.setValue("L");
+
+    assertThat(((RadioMenuItem)button.getItems().get(4)).isSelected()).isTrue();
   }
 
   @Test

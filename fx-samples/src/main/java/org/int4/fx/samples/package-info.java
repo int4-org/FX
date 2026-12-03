@@ -11,6 +11,7 @@
  * <ul>
  *   <li>{@link org.int4.fx.samples.SampleApplication} - a compact booking-style form using JavaFX properties</li>
  *   <li>{@link org.int4.fx.samples.ModelSampleApplication} - similar example using the fx-values model and domain system</li>
+ *   <li>{@link org.int4.fx.samples.MenuSampleApplication} - menu builders with model-backed radio groups</li>
  * </ul>
  */
 package org.int4.fx.samples;

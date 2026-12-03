@@ -115,6 +115,28 @@ creates separators. Plain JavaFX `Menu` and `MenuItem` instances can still be
 mixed with builders in `items(...)`. A `MenuBar` can be placed with any node
 builder, for example as the `top` of a `BorderPane`.
 
+Model-backed radio groups derive their options from the model's domain:
+
+```java
+FX.menu().text("View").items(
+    FX.radioButtons()
+        .model(zoomModel)
+        .label(Zoom::displayName)
+        .limit(10)
+)
+```
+
+The domain must provide an `IndexedView`, as `ChoiceModel` and list domains do.
+An inapplicable model hides the group, and the group is preceded by a separator
+unless it is the first part of the menu. The separator is inserted as a hidden
+anchor when the menu is built; the options are created when the menu is shown.
+Options beyond `limit` (default 20) are represented by a disabled "N more" item;
+if the selected value is beyond the limit, it replaces the last visible option
+so the current selection stays visible. Value changes update the selected item,
+while domain changes are applied when the menu is next hidden or shown.
+
+> A complete runnable demo is available in the fx-samples module as MenuSampleApplication.java.
+
 ## Flex Layout
 
 The `fx-layout` module provides `Flex`, a row/column container whose orientation can be changed at runtime. It supports `Priority.ALWAYS` growth, spacing, and alignment.
