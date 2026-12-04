@@ -25,6 +25,8 @@ public final class TabPaneBuilder extends AbstractControlBuilder<TabPane, TabPan
 
   /**
    * Sets the side on which the tabs are displayed.
+   * <p>
+   * The default is {@link Side#TOP}.
    *
    * @param side the side to place the tabs on
    * @return the fluent builder, never {@code null}
@@ -36,6 +38,8 @@ public final class TabPaneBuilder extends AbstractControlBuilder<TabPane, TabPan
 
   /**
    * Adds a new tab with the given title and content.
+   * <p>
+   * By default the tab pane has no tabs.
    *
    * @param title the tab title
    * @param content the tab content or other supported object, cannot be {@code null}
@@ -52,6 +56,8 @@ public final class TabPaneBuilder extends AbstractControlBuilder<TabPane, TabPan
 
   /**
    * Configures the builder with the given tabs.
+   * <p>
+   * By default the tab pane has no tabs.
    *
    * @param tabs the tabs to add, cannot be {@code null} but may be empty
    * @return the fluent builder, never {@code null}

@@ -20,6 +20,8 @@ public final class ToggleButtonBuilder extends AbstractButtonBaseBuilder<ToggleB
 
   /**
    * Marks the toggle button as selected.
+   * <p>
+   * The default is not selected.
    *
    * @return the fluent builder, never {@code null}
    * @see ToggleButton#selectedProperty()
@@ -30,6 +32,8 @@ public final class ToggleButtonBuilder extends AbstractButtonBaseBuilder<ToggleB
 
   /**
    * Assigns the toggle button to a toggle group.
+   * <p>
+   * The default is {@code null}, meaning the button is not grouped.
    *
    * @param group the toggle group, cannot be {@code null}
    * @return the fluent builder, never {@code null}

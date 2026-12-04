@@ -22,6 +22,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the X coordinate of the rectangle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param x the X coordinate
    * @return the fluent builder, never {@code null}
@@ -33,6 +35,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the Y coordinate of the rectangle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param y the Y coordinate
    * @return the fluent builder, never {@code null}
@@ -44,6 +48,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets both X and Y coordinates of the rectangle.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param x the X coordinate
    * @param y the Y coordinate
@@ -60,6 +66,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the width of the rectangle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param width the width, must be non-negative
    * @return the fluent builder, never {@code null}
@@ -71,6 +79,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the height of the rectangle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param height the height, must be non-negative
    * @return the fluent builder, never {@code null}
@@ -82,6 +92,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets both width and height of the rectangle.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param width the width, must be non-negative
    * @param height the height, must be non-negative
@@ -98,6 +110,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the arc width for rounded corners.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param arcWidth the arc width
    * @return the fluent builder, never {@code null}
@@ -109,6 +123,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets the arc height for rounded corners.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param arcHeight the arc height
    * @return the fluent builder, never {@code null}
@@ -120,6 +136,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Sets both arc width and height for rounded corners.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param arcWidth the arc width
    * @param arcHeight the arc height
@@ -136,6 +154,8 @@ public final class RectangleBuilder extends AbstractShapeBuilder<Rectangle, Rect
 
   /**
    * Translates the rectangle by the given offsets.
+   * <p>
+   * The default for both offsets is {@code 0}.
    *
    * @param dx the offset in X direction
    * @param dy the offset in Y direction

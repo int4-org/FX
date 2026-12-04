@@ -22,6 +22,8 @@ public final class SVGPathBuilder extends AbstractShapeBuilder<SVGPath, SVGPathB
 
   /**
    * Sets the content of the SVG path.
+   * <p>
+   * The default is an empty string.
    *
    * @param path the path to set as content
    * @return the fluent builder, never {@code null}
@@ -33,6 +35,8 @@ public final class SVGPathBuilder extends AbstractShapeBuilder<SVGPath, SVGPathB
 
   /**
    * Sets the fill rule of the {@link SVGPath}.
+   * <p>
+   * The default is {@link FillRule#NON_ZERO}.
    *
    * @param fillRule the fill rule to apply
    * @return the fluent builder, never {@code null}

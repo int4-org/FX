@@ -33,6 +33,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the minimum width and height of the resulting region.
+   * <p>
+   * The default for both is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the minimum width
    * @param h the minimum height
@@ -45,6 +47,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the minimum width of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the minimum width
    * @return the fluent builder, never {@code null}
@@ -56,6 +60,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the minimum height of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param h the minimum height
    * @return the fluent builder, never {@code null}
@@ -67,6 +73,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the preferred width and height of the resulting region.
+   * <p>
+   * The default for both is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the preferred width
    * @param h the preferred height
@@ -79,6 +87,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the preferred width of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the preferred width
    * @return the fluent builder, never {@code null}
@@ -90,6 +100,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the preferred height of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param h the preferred height
    * @return the fluent builder, never {@code null}
@@ -101,6 +113,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the maximum width and height of the resulting region.
+   * <p>
+   * The default for both is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the maximum width
    * @param h the maximum height
@@ -113,6 +127,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the maximum width of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param w the maximum width
    * @return the fluent builder, never {@code null}
@@ -124,6 +140,8 @@ public abstract class AbstractRegionBaseBuilder<T extends Region, B extends Abst
 
   /**
    * Sets the maximum height of the resulting region.
+   * <p>
+   * The default is {@link Region#USE_COMPUTED_SIZE}.
    *
    * @param h the maximum height
    * @return the fluent builder, never {@code null}

@@ -22,6 +22,8 @@ public final class CircleBuilder extends AbstractShapeBuilder<Circle, CircleBuil
 
   /**
    * Sets the center X coordinate of the circle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param centerX the X coordinate of the center
    * @return the fluent builder, never {@code null}
@@ -33,6 +35,8 @@ public final class CircleBuilder extends AbstractShapeBuilder<Circle, CircleBuil
 
   /**
    * Sets the center Y coordinate of the circle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param centerY the Y coordinate of the center
    * @return the fluent builder, never {@code null}
@@ -44,6 +48,8 @@ public final class CircleBuilder extends AbstractShapeBuilder<Circle, CircleBuil
 
   /**
    * Sets the radius of the circle.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param radius the radius of the circle, must be non-negative
    * @return the fluent builder, never {@code null}
@@ -55,6 +61,8 @@ public final class CircleBuilder extends AbstractShapeBuilder<Circle, CircleBuil
 
   /**
    * Sets both center X and Y coordinates of the circle.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param x the X coordinate of the center
    * @param y the Y coordinate of the center
@@ -71,6 +79,8 @@ public final class CircleBuilder extends AbstractShapeBuilder<Circle, CircleBuil
 
   /**
    * Translates the circle by the given offsets.
+   * <p>
+   * The default for both offsets is {@code 0}.
    *
    * @param dx the offset in X direction
    * @param dy the offset in Y direction

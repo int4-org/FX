@@ -26,6 +26,8 @@ public final class ScrollPaneBuilder
 
   /**
    * Configures the scroll pane with the given content.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content a content node or other supported object, cannot be {@code null}
    * @return the fluent builder, never {@code null}

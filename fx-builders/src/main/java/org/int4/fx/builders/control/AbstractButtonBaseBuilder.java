@@ -30,6 +30,8 @@ public abstract class AbstractButtonBaseBuilder<C extends ButtonBase, B extends 
 
   /**
    * Sets an {@link EventHandler} for {@link ActionEvent}s.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}

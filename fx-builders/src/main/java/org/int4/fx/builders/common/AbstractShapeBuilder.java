@@ -46,6 +46,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the fill of the shape.
+   * <p>
+   * The default is {@link javafx.scene.paint.Color#BLACK}.
    *
    * @param paint the paint
    * @return the fluent builder, never {@code null}
@@ -57,6 +59,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke of the shape.
+   * <p>
+   * The default is {@code null}.
    *
    * @param paint the paint
    * @return the fluent builder, never {@code null}
@@ -68,6 +72,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Replaces the stroke dash array of the shape.
+   * <p>
+   * The default is an empty dash array.
    *
    * @param dashes the dash lengths
    * @return the fluent builder, never {@code null}
@@ -85,6 +91,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke dash offset of the shape.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param offset the dash offset
    * @return the fluent builder, never {@code null}
@@ -96,6 +104,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke line cap of the shape.
+   * <p>
+   * The default is {@link StrokeLineCap#SQUARE}.
    *
    * @param lineCap the line cap
    * @return the fluent builder, never {@code null}
@@ -107,6 +117,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke line join of the shape.
+   * <p>
+   * The default is {@link StrokeLineJoin#MITER}.
    *
    * @param lineJoin the line join
    * @return the fluent builder, never {@code null}
@@ -118,6 +130,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke miter limit of the shape.
+   * <p>
+   * The default is {@code 10}.
    *
    * @param miterLimit the miter limit
    * @return the fluent builder, never {@code null}
@@ -129,6 +143,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke type of the shape.
+   * <p>
+   * The default is {@link StrokeType#CENTERED}.
    *
    * @param type the stroke type
    * @return the fluent builder, never {@code null}
@@ -140,6 +156,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the stroke width of the shape.
+   * <p>
+   * The default is {@code 1}.
    *
    * @param width the width
    * @return the fluent builder, never {@code null}
@@ -151,6 +169,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets the shape to not smoothed.
+   * <p>
+   * The default is smoothed.
    *
    * @return the fluent builder, never {@code null}
    * @see Shape#setSmooth(boolean)
@@ -161,6 +181,8 @@ public abstract class AbstractShapeBuilder<T extends Shape, B extends AbstractSh
 
   /**
    * Sets whether the shape is smoothed.
+   * <p>
+   * The default is {@code true}.
    *
    * @param smooth whether smoothing is enabled
    * @return the fluent builder, never {@code null}

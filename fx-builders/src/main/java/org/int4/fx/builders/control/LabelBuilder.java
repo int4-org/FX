@@ -21,7 +21,7 @@ public final class LabelBuilder extends AbstractLabeledBuilder<Label, LabelBuild
    * Configures this label as a mnemonic target for the node with the given id.
    * <p>
    * Mnemonic parsing is enabled automatically. The target node is resolved
-   * once the label is attached to a scene.
+   * once the label is attached to a scene. By default the label has no target.
    *
    * @param id the id of the target node
    * @return the fluent builder, never {@code null}

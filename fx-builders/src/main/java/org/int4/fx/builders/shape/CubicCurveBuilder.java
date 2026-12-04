@@ -22,6 +22,8 @@ public final class CubicCurveBuilder extends AbstractShapeBuilder<CubicCurve, Cu
 
   /**
    * Sets the start point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param startX the X coordinate
    * @param startY the Y coordinate
@@ -38,6 +40,8 @@ public final class CubicCurveBuilder extends AbstractShapeBuilder<CubicCurve, Cu
 
   /**
    * Sets the end point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param endX the X coordinate
    * @param endY the Y coordinate
@@ -54,6 +58,8 @@ public final class CubicCurveBuilder extends AbstractShapeBuilder<CubicCurve, Cu
 
   /**
    * Sets the first control point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param controlX1 the X coordinate of the first control point
    * @param controlY1 the Y coordinate of the first control point
@@ -70,6 +76,8 @@ public final class CubicCurveBuilder extends AbstractShapeBuilder<CubicCurve, Cu
 
   /**
    * Sets the second control point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param controlX2 the X coordinate of the second control point
    * @param controlY2 the Y coordinate of the second control point

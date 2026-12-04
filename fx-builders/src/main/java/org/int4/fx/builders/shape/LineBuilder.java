@@ -22,6 +22,8 @@ public final class LineBuilder extends AbstractShapeBuilder<Line, LineBuilder> {
 
   /**
    * Sets the start coordinates of the line.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param startX the X coordinate of the start point
    * @param startY the Y coordinate of the start point
@@ -38,6 +40,8 @@ public final class LineBuilder extends AbstractShapeBuilder<Line, LineBuilder> {
 
   /**
    * Sets the end coordinates of the line.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param endX the X coordinate of the end point
    * @param endY the Y coordinate of the end point

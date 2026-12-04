@@ -24,6 +24,8 @@ public final class CheckMenuItemBuilder extends AbstractMenuItemBuilder<CheckMen
 
   /**
    * Selects the menu item.
+   * <p>
+   * The default is not selected.
    *
    * @return the fluent builder, never {@code null}
    * @see CheckMenuItem#selectedProperty()
@@ -34,6 +36,8 @@ public final class CheckMenuItemBuilder extends AbstractMenuItemBuilder<CheckMen
 
   /**
    * Sets whether the menu item is selected.
+   * <p>
+   * The default is {@code false}.
    *
    * @param selected whether the menu item is selected
    * @return the fluent builder, never {@code null}
@@ -46,7 +50,7 @@ public final class CheckMenuItemBuilder extends AbstractMenuItemBuilder<CheckMen
   /**
    * Links the selected state of the menu item to a {@link BooleanModel}.
    * <p>
-   * Inapplicable models hide the menu item.
+   * Inapplicable models hide the menu item. By default no model is linked.
    *
    * @param model the model to link, cannot be {@code null}
    * @return the fluent builder, never {@code null}

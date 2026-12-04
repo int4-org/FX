@@ -27,6 +27,8 @@ public final class RadioMenuItemBuilder extends AbstractMenuItemBuilder<RadioMen
 
   /**
    * Sets whether the menu item is selected.
+   * <p>
+   * The default is {@code false}.
    *
    * @param selected whether the menu item is selected
    * @return the fluent builder, never {@code null}
@@ -38,6 +40,8 @@ public final class RadioMenuItemBuilder extends AbstractMenuItemBuilder<RadioMen
 
   /**
    * Assigns the menu item to a toggle group.
+   * <p>
+   * The default is {@code null}, meaning the item is not grouped.
    *
    * @param group the toggle group, cannot be {@code null}
    * @return the fluent builder, never {@code null}

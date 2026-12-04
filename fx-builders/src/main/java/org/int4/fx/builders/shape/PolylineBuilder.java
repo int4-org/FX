@@ -22,6 +22,8 @@ public final class PolylineBuilder extends AbstractShapeBuilder<Polyline, Polyli
 
   /**
    * Adds points to the polyline.
+   * <p>
+   * By default the polyline has no points.
    *
    * @param points the X and Y coordinates in sequence; the array cannot be {@code null}
    * @return the fluent builder, never {@code null}

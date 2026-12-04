@@ -41,6 +41,8 @@ public final class FlexBuilder extends AbstractRegionBuilder<Flex, FlexBuilder> 
 
   /**
    * Sets aligned mode.
+   * <p>
+   * The default is {@code false}.
    *
    * @param aligned whether aligned mode should be enabled
    * @return the fluent builder, never {@code null}
@@ -52,6 +54,8 @@ public final class FlexBuilder extends AbstractRegionBuilder<Flex, FlexBuilder> 
 
   /**
    * Sets whether children should fill the cross axis.
+   * <p>
+   * The default is {@code true}.
    *
    * @param fill whether children should fill the cross axis
    * @return the fluent builder, never {@code null}
@@ -63,6 +67,8 @@ public final class FlexBuilder extends AbstractRegionBuilder<Flex, FlexBuilder> 
 
   /**
    * Sets the spacing between children along the orientation.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param spacing the spacing
    * @return the fluent builder, never {@code null}
@@ -74,6 +80,8 @@ public final class FlexBuilder extends AbstractRegionBuilder<Flex, FlexBuilder> 
 
   /**
    * Sets the alignment of the content.
+   * <p>
+   * The default is {@link Pos#TOP_LEFT}.
    *
    * @param alignment the alignment, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -88,6 +96,8 @@ public final class FlexBuilder extends AbstractRegionBuilder<Flex, FlexBuilder> 
 
   /**
    * Sets the orientation.
+   * <p>
+   * The default is {@link Orientation#HORIZONTAL}.
    *
    * @param orientation the orientation, can be {@code null} to use
    *   {@link Orientation#HORIZONTAL}

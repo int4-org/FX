@@ -23,6 +23,8 @@ public final class ArcBuilder extends AbstractShapeBuilder<Arc, ArcBuilder> {
 
   /**
    * Sets the center coordinates of the arc.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param centerX the X coordinate of the center
    * @param centerY the Y coordinate of the center
@@ -39,6 +41,8 @@ public final class ArcBuilder extends AbstractShapeBuilder<Arc, ArcBuilder> {
 
   /**
    * Sets the radii of the arc.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param radiusX the horizontal radius
    * @param radiusY the vertical radius
@@ -55,6 +59,8 @@ public final class ArcBuilder extends AbstractShapeBuilder<Arc, ArcBuilder> {
 
   /**
    * Sets the start angle of the arc.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param startAngle the start angle in degrees
    * @return the fluent builder, never {@code null}
@@ -66,6 +72,8 @@ public final class ArcBuilder extends AbstractShapeBuilder<Arc, ArcBuilder> {
 
   /**
    * Sets the length of the arc.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param length the angular length of the arc in degrees
    * @return the fluent builder, never {@code null}
@@ -77,6 +85,8 @@ public final class ArcBuilder extends AbstractShapeBuilder<Arc, ArcBuilder> {
 
   /**
    * Sets the type of the arc.
+   * <p>
+   * The default is {@link ArcType#OPEN}.
    *
    * @param type the {@link ArcType} of the arc
    * @return the fluent builder, never {@code null}

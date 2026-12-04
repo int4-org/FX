@@ -43,6 +43,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
 
   /**
    * Sets the orientation of the list.
+   * <p>
+   * The default is {@link Orientation#VERTICAL}.
    *
    * @param orientation the orientation
    * @return the fluent builder, never {@code null}
@@ -54,6 +56,9 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
 
   /**
    * Sets the node shown when the list is empty.
+   * <p>
+   * The default is {@code null}, which lets the skin provide its standard
+   * placeholder.
    *
    * @param node the placeholder node, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -66,6 +71,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
   /**
    * Sets the fixed cell size for all cells, or {@code 0} to size cells
    * individually.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param size the cell size, or {@code 0}
    * @return the fluent builder, never {@code null}
@@ -77,6 +84,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
 
   /**
    * Sets whether the list is editable.
+   * <p>
+   * The default is {@code false}.
    *
    * @param editable whether the list is editable
    * @return the fluent builder, never {@code null}
@@ -179,7 +188,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
     /**
      * Sets the items from a fixed list.
      * <p>
-     * This method establishes the concrete type of the builder.
+     * By default the list has no items. This method establishes the concrete
+     * type of the builder.
      *
      * @param <T> the type of the items and the new type of the builder
      * @param items the items to set, cannot be {@code null} but can be empty
@@ -216,6 +226,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
      * to it. The list's single selection is bound to the model value, like a
      * combo box with its popup always expanded.
      * <p>
+     * By default no model is linked and the list has no items.
+     * <p>
      * This method establishes the concrete type of the builder.
      *
      * @param <T> the type of the items and the new type of the builder
@@ -232,6 +244,7 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
      * Sets a comparator used to sort items.
      * <p>
      * When specified, item lists are wrapped in a {@link javafx.collections.transformation.SortedList}.
+     * By default items are not sorted.
      * <p>
      * This method establishes the concrete type of the builder.
      *
@@ -296,6 +309,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
      * present. The list is read-only, so the control cannot hand out write access
      * to it. The list's single selection is bound to the model value, like a
      * combo box with its popup always expanded.
+     * <p>
+     * By default no model is linked and the list has no items.
      *
      * @param model the model providing the items, cannot be {@code null}
      * @return the fluent builder, never {@code null}
@@ -308,6 +323,8 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
 
     /**
      * Sets the cell factory used to create cells for the list.
+     * <p>
+     * By default the JavaFX default cell factory is used.
      *
      * @param cellFactory a supplier creating new {@link ListCell} instances, cannot be {@code null}
      * @return the fluent builder, never {@code null}
@@ -322,6 +339,7 @@ public abstract class ListViewBuilder<C extends ListView<?>, B extends ListViewB
      * Sets a comparator used to sort items.
      * <p>
      * When specified, item lists are wrapped in a {@link javafx.collections.transformation.SortedList}.
+     * By default items are not sorted.
      *
      * @param comparator the comparator to use
      * @return the fluent builder, never {@code null}

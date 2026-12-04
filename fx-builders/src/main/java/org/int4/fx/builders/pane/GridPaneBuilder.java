@@ -28,6 +28,8 @@ public final class GridPaneBuilder extends AbstractPaneBuilder<GridPane, GridPan
 
   /**
    * Makes the grid lines visible.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see GridPane#gridLinesVisibleProperty()
@@ -38,6 +40,8 @@ public final class GridPaneBuilder extends AbstractPaneBuilder<GridPane, GridPan
 
   /**
    * Adds a row of nodes to the grid.
+   * <p>
+   * By default the grid has no rows.
    *
    * @param nodes the nodes or other supported objects to add in the row, with {@code null} elements
    *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}
@@ -53,6 +57,8 @@ public final class GridPaneBuilder extends AbstractPaneBuilder<GridPane, GridPan
 
   /**
    * Adds a row of nodes to the grid with conditional visibility.
+   * <p>
+   * By default the grid has no rows.
    *
    * @param displayed an observable controlling visibility of the row, cannot be {@code null}
    * @param nodes the nodes or builders to add in the row, cannot be {@code null}

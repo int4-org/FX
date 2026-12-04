@@ -22,6 +22,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets the center X coordinate of the ellipse.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param centerX the X coordinate of the center
    * @return the fluent builder, never {@code null}
@@ -33,6 +35,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets the center Y coordinate of the ellipse.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param centerY the Y coordinate of the center
    * @return the fluent builder, never {@code null}
@@ -44,6 +48,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets both the center X and Y coordinates of the ellipse.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param x the X coordinate of the center
    * @param y the Y coordinate of the center
@@ -60,6 +66,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets the horizontal radius of the ellipse.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param radiusX the horizontal radius
    * @return the fluent builder, never {@code null}
@@ -71,6 +79,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets the vertical radius of the ellipse.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param radiusY the vertical radius
    * @return the fluent builder, never {@code null}
@@ -82,6 +92,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Sets both horizontal and vertical radii of the ellipse.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param radiusX the horizontal radius
    * @param radiusY the vertical radius
@@ -98,6 +110,8 @@ public final class EllipseBuilder extends AbstractShapeBuilder<Ellipse, EllipseB
 
   /**
    * Translates the ellipse by the given offsets.
+   * <p>
+   * The default for both offsets is {@code 0}.
    *
    * @param dx the offset in X direction
    * @param dy the offset in Y direction

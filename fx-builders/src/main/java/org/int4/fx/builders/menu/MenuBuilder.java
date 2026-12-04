@@ -38,6 +38,8 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
    * Values are resolved when the menu is built; a value that cannot be resolved
    * to a menu item causes the build to fail with an
    * {@link IllegalArgumentException}.
+   * <p>
+   * By default the menu has no items.
    *
    * @param items the values to add, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -65,6 +67,8 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
 
   /**
    * Sets the handler invoked when the menu is about to be shown.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -79,6 +83,8 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
 
   /**
    * Sets the handler invoked when the menu is shown.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -93,6 +99,8 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
 
   /**
    * Sets the handler invoked when the menu is about to be hidden.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -107,6 +115,8 @@ public final class MenuBuilder extends AbstractMenuItemBuilder<Menu, MenuBuilder
 
   /**
    * Sets the handler invoked when the menu is hidden.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler, cannot be {@code null}
    * @return the fluent builder, never {@code null}

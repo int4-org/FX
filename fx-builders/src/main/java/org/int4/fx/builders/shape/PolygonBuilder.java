@@ -22,6 +22,8 @@ public final class PolygonBuilder extends AbstractShapeBuilder<Polygon, PolygonB
 
   /**
    * Adds points to the polygon.
+   * <p>
+   * By default the polygon has no points.
    *
    * @param points the X and Y coordinates in sequence; the array cannot be {@code null}
    * @return the fluent builder, never {@code null}

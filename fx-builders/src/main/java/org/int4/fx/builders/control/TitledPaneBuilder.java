@@ -21,6 +21,8 @@ public final class TitledPaneBuilder extends AbstractLabeledBuilder<TitledPane, 
 
   /**
    * Sets the title text of the titled pane.
+   * <p>
+   * The default is an empty string.
    *
    * @param text the title text
    * @return the fluent builder, never {@code null}
@@ -32,6 +34,8 @@ public final class TitledPaneBuilder extends AbstractLabeledBuilder<TitledPane, 
 
   /**
    * Disables collapsing of the titled pane.
+   * <p>
+   * The default is collapsible.
    *
    * @return the fluent builder, never {@code null}
    * @see TitledPane#collapsibleProperty()
@@ -42,6 +46,8 @@ public final class TitledPaneBuilder extends AbstractLabeledBuilder<TitledPane, 
 
   /**
    * Configures the titled pane with the given content.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content a content node or other supported object, cannot be {@code null}
    * @return the fluent builder, never {@code null}

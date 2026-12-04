@@ -14,6 +14,8 @@ interface ScrollPaneOptions<B extends AbstractNodeBuilder<ScrollPane, B>> extend
 
   /**
    * Configures the scroll pane to fit its content to the available width.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see ScrollPane#fitToWidthProperty()
@@ -24,6 +26,8 @@ interface ScrollPaneOptions<B extends AbstractNodeBuilder<ScrollPane, B>> extend
 
   /**
    * Configures the scroll pane to fit its content to the available height.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see ScrollPane#fitToHeightProperty()

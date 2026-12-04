@@ -22,6 +22,8 @@ public final class ButtonBuilder extends AbstractButtonBaseBuilder<Button, Butto
 
   /**
    * Marks this button as the default button.
+   * <p>
+   * By default the button is not the default button.
    *
    * @return the fluent builder, never {@code null}
    * @see Button#setDefaultButton(boolean)

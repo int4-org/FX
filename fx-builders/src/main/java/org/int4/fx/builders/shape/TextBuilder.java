@@ -24,6 +24,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets the content of the text.
+   * <p>
+   * The default is an empty string.
    *
    * @param text the text content
    * @return the fluent builder, never {@code null}
@@ -35,6 +37,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Binds the content of the text to the given observable value.
+   * <p>
+   * By default the text property is not bound.
    *
    * @param value the text content
    * @return the fluent builder, never {@code null}
@@ -46,6 +50,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets the X coordinate of the text.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param x the X coordinate
    * @return the fluent builder, never {@code null}
@@ -57,6 +63,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets the Y coordinate of the text.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param y the Y coordinate
    * @return the fluent builder, never {@code null}
@@ -68,6 +76,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets both X and Y coordinates of the text.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param x the X coordinate
    * @param y the Y coordinate
@@ -84,6 +94,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets the font of the text.
+   * <p>
+   * The default is {@link Font#getDefault()}.
    *
    * @param font the font to apply
    * @return the fluent builder, never {@code null}
@@ -95,6 +107,8 @@ public final class TextBuilder extends AbstractShapeBuilder<Text, TextBuilder> {
 
   /**
    * Sets the wrapping width of the text.
+   * <p>
+   * The default is {@code 0}, meaning no wrapping.
    *
    * @param width the wrapping width
    * @return the fluent builder, never {@code null}

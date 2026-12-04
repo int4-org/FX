@@ -60,6 +60,8 @@ public final class RadioButtonsBuilder implements MenuItemGroupBuildable {
 
   /**
    * Creates a new builder using the default limit.
+   * <p>
+   * By default no style classes are added.
    *
    * @param styleClasses style classes added to each radio item, cannot be {@code null} but can be empty
    * @throws NullPointerException if {@code styleClasses} or any element is {@code null}
@@ -88,7 +90,8 @@ public final class RadioButtonsBuilder implements MenuItemGroupBuildable {
    * {@link org.int4.fx.values.domain.IndexedView}; if no such view is
    * available, the group contributes no items. In most cases a
    * {@link org.int4.fx.values.model.ChoiceModel} is used, but any
-   * {@link WritableModel} with an indexed domain is supported.
+   * {@link WritableModel} with an indexed domain is supported. By default no
+   * model is linked and the group contributes no items.
    *
    * @param <T> the value type of the model
    * @param model the model to link, cannot be {@code null}

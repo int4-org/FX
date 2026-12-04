@@ -28,7 +28,7 @@ public interface Visibility<N extends Node, B extends OptionBuilder<N, B>> exten
    * Binds the visibility and managed state of the node to the negation of the given condition.
    * <p>
    * This is a convenience method equivalent to
-   * {@code visible(when.map(b -> !b))}.
+   * {@code visible(when.map(b -> !b))}. By default both states are not bound.
    *
    * @param when an observable condition controlling invisibility, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -45,7 +45,8 @@ public interface Visibility<N extends Node, B extends OptionBuilder<N, B>> exten
    * {@link Node#managedProperty()} to the given condition.
    * <p>
    * When the condition is {@code false}, the node will be hidden and
-   * excluded from layout calculations.
+   * excluded from layout calculations. By default the node is visible and
+   * managed, and neither property is bound.
    *
    * @param when an observable condition controlling visibility
    * @return the fluent builder, never {@code null}

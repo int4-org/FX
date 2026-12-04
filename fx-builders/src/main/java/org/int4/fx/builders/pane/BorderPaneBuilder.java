@@ -24,6 +24,8 @@ public final class BorderPaneBuilder extends AbstractPaneBuilder<BorderPane, Bor
 
   /**
    * Sets the node for the left region.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the node or other supported object to place in the left region, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -38,6 +40,8 @@ public final class BorderPaneBuilder extends AbstractPaneBuilder<BorderPane, Bor
 
   /**
    * Sets the node for the right region.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the node or other supported object to place in the right region, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -52,6 +56,8 @@ public final class BorderPaneBuilder extends AbstractPaneBuilder<BorderPane, Bor
 
   /**
    * Sets the node for the top region.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the node or other supported object to place in the top region, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -66,6 +72,8 @@ public final class BorderPaneBuilder extends AbstractPaneBuilder<BorderPane, Bor
 
   /**
    * Sets the node for the bottom region.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the node or other supported object to place in the bottom region, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -80,6 +88,8 @@ public final class BorderPaneBuilder extends AbstractPaneBuilder<BorderPane, Bor
 
   /**
    * Sets the node for the center region.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the node or other supported object to place in the center region, cannot be {@code null}
    * @return the fluent builder, never {@code null}

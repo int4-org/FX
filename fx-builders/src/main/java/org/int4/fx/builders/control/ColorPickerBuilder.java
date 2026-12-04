@@ -26,6 +26,8 @@ public final class ColorPickerBuilder extends AbstractComboBoxBaseBuilder<ColorP
 
   /**
    * Binds the selected value bidirectionally to a property.
+   * <p>
+   * By default the value property is not bound.
    *
    * @param property the property to bind to, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -40,6 +42,8 @@ public final class ColorPickerBuilder extends AbstractComboBoxBaseBuilder<ColorP
 
   /**
    * Links the selected value to the given model and completes the builder.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the model to link to, cannot be {@code null}
    * @return the fluent builder, never {@code null}

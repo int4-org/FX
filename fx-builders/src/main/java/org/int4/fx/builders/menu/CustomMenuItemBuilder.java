@@ -25,6 +25,8 @@ public final class CustomMenuItemBuilder extends AbstractMenuItemBuilder<CustomM
 
   /**
    * Sets the content of the custom menu item.
+   * <p>
+   * The default is {@code null}.
    *
    * @param content the content node, can be {@code null}
    * @return the fluent builder, never {@code null}Kava
@@ -53,6 +55,8 @@ public final class CustomMenuItemBuilder extends AbstractMenuItemBuilder<CustomM
 
   /**
    * Sets whether the menu should hide when this item is clicked.
+   * <p>
+   * The default is {@code true}.
    *
    * @param hideOnClick whether to hide on click
    * @return the fluent builder, never {@code null}

@@ -22,6 +22,8 @@ public final class QuadCurveBuilder extends AbstractShapeBuilder<QuadCurve, Quad
 
   /**
    * Sets the start point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param startX the X coordinate
    * @param startY the Y coordinate
@@ -38,6 +40,8 @@ public final class QuadCurveBuilder extends AbstractShapeBuilder<QuadCurve, Quad
 
   /**
    * Sets the end point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param endX the X coordinate
    * @param endY the Y coordinate
@@ -54,6 +58,8 @@ public final class QuadCurveBuilder extends AbstractShapeBuilder<QuadCurve, Quad
 
   /**
    * Sets the control point of the curve.
+   * <p>
+   * The default for both coordinates is {@code 0}.
    *
    * @param controlX the X coordinate
    * @param controlY the Y coordinate

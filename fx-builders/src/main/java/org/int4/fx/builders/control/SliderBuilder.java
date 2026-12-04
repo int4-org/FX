@@ -34,6 +34,9 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Enables tick marks and configures their spacing.
+   * <p>
+   * By default tick marks and labels are hidden, the major tick unit is
+   * {@code 1}, and the minor tick count is {@code 0}.
    *
    * @param majorTickUnit the major tick unit
    * @param minorTickCount the number of minor ticks
@@ -49,6 +52,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Enables snapping the slider value to tick marks.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see Slider#setSnapToTicks(boolean)
@@ -59,6 +64,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Sets the major tick unit.
+   * <p>
+   * The default is {@code 1}.
    *
    * @param value the major tick unit
    * @return the fluent builder, never {@code null}
@@ -70,6 +77,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Sets the number of minor ticks between major ticks.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param count the minor tick count
    * @return the fluent builder, never {@code null}
@@ -81,6 +90,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Enables display of tick marks.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see Slider#setShowTickMarks(boolean)
@@ -91,6 +102,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
 
   /**
    * Enables display of tick labels.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see Slider#setShowTickLabels(boolean)
@@ -102,6 +115,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
   /**
    * Binds the slider value bidirectionally to a {@link DoubleProperty},
    * configuring the slider range explicitly.
+   * <p>
+   * By default the value property is not bound.
    *
    * @param property the property to bind to, cannot be {@code null}
    * @param min the minimum slider value
@@ -125,6 +140,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
   /**
    * Binds the slider to a {@link DoubleModel}, interpreting the model domain
    * through supported {@link ContinuousView} or {@link IndexedView} instances.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the model to bind to, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -139,6 +156,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
   /**
    * Binds the slider to a {@link IntegerModel}, interpreting the model domain
    * through supported {@link ContinuousView} or {@link IndexedView} instances.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the model to bind to, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -153,6 +172,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
   /**
    * Binds the slider to a {@link LongModel}, interpreting the model domain
    * through supported {@link ContinuousView} or {@link IndexedView} instances.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the model to bind to, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -170,6 +191,8 @@ public final class SliderBuilder extends AbstractControlBuilder<Slider, SliderBu
    * <p>
    * The provided model is assumed to not be numeric, and therfore the slider
    * operates on a normalized {@code [0,1]} range.
+   * <p>
+   * By default no model is linked.
    *
    * @param <T> the model type
    * @param model the model to bind to, cannot be {@code null}

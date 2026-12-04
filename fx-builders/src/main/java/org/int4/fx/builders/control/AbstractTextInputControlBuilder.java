@@ -42,6 +42,7 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
    * Sets the prompt text of the text input control.
    * <p>
    * Any object is accepted, and provided to the active {@link TextStrategy}.
+   * The default is {@code null}.
    *
    * @param text the prompt text
    * @return the fluent builder, never {@code null}
@@ -53,6 +54,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Makes the text input control read-only.
+   * <p>
+   * The control is editable by default.
    *
    * @return the fluent builder, never {@code null}
    * @see TextInputControl#editableProperty()
@@ -63,6 +66,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Sets the text property to the given initial value.
+   * <p>
+   * The default is an empty string.
    *
    * @param initialValue the initial text value
    * @return the fluent builder, never {@code null}
@@ -74,6 +79,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Binds the text property bidirectionally to the given string property.
+   * <p>
+   * By default the text property is not bound.
    *
    * @param property the property to bind to, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -88,6 +95,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Attaches the given model to the text input control.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the integer model, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -105,6 +114,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Attaches the given model to the text input control.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the long model, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -122,6 +133,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Attaches the given model to the text input control.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the double model, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -139,6 +152,8 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
 
   /**
    * Attaches the given model to the text input control.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the string model, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -157,7 +172,7 @@ public abstract class AbstractTextInputControlBuilder<C extends TextInputControl
    * a model value to a string, and is not allowed to throw an exception. The
    * {@code parser} function converts a string to a model value {@code T}. In case
    * conversion is not possible because the value is incompatible, then this must be
-   * signaled with an exception.
+   * signaled with an exception. By default no model is linked.
    *
    * @param <T> the model type
    * @param model a {@link WritableModel}, cannot be {@code null}

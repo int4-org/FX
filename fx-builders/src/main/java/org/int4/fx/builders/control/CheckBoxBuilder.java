@@ -25,6 +25,8 @@ public final class CheckBoxBuilder extends AbstractButtonBaseBuilder<CheckBox, C
 
   /**
    * Builds the CheckBox and binds its selected property to a {@link BooleanProperty}.
+   * <p>
+   * By default the selected property is not bound.
    *
    * @param property the boolean property to bind, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -39,6 +41,8 @@ public final class CheckBoxBuilder extends AbstractButtonBaseBuilder<CheckBox, C
 
   /**
    * Builds the CheckBox and links its selected property to a {@link BooleanModel}.
+   * <p>
+   * By default no model is linked.
    *
    * @param model the boolean model to link, cannot be {@code null}
    * @return the fluent builder, never {@code null}

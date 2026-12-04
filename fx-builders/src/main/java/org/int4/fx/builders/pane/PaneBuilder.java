@@ -24,6 +24,8 @@ public final class PaneBuilder extends AbstractPaneBuilder<Pane, PaneBuilder> {
 
   /**
    * Configures the pane with the given nodes.
+   * <p>
+   * By default the pane has no children.
    *
    * @param nodes the nodes or other supported objects to add, with {@code null} elements
    *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}

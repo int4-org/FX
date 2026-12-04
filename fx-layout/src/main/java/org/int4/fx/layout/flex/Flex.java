@@ -165,6 +165,8 @@ public class Flex extends Region {
 
   /**
    * Returns the grow constraint of the given child.
+   * <p>
+   * The default is {@link Priority#NEVER} when no constraint has been set.
    *
    * @param child the child to query, cannot be {@code null}
    * @return the child's grow constraint, never {@code null}
@@ -326,6 +328,8 @@ public class Flex extends Region {
 
   /**
    * Returns the current orientation.
+   * <p>
+   * A new Flex is horizontal unless another orientation is set.
    *
    * @return the current orientation, never {@code null}
    */
@@ -452,6 +456,8 @@ public class Flex extends Region {
 
   /**
    * Returns whether aligned mode is enabled.
+   * <p>
+   * The default is {@code false}.
    *
    * @return whether aligned mode is enabled
    */
@@ -469,6 +475,8 @@ public class Flex extends Region {
    * <p>
    * When enabled, nested Flex descendants coordinate their layout so their
    * cells line up across siblings.
+   * <p>
+   * The default value is {@code false}.
    *
    * @return the aligned property, never {@code null}
    */
@@ -504,6 +512,8 @@ public class Flex extends Region {
   /**
    * Returns whether children are resized across the orientation to fill this
    * Flex.
+   * <p>
+   * The default is {@code true}.
    *
    * @return whether children fill the cross axis
    */
@@ -518,6 +528,8 @@ public class Flex extends Region {
 
   /**
    * The fill mode of this Flex.
+   * <p>
+   * The default value is {@code true}.
    *
    * @return the fill property, never {@code null}
    */
@@ -553,6 +565,8 @@ public class Flex extends Region {
 
   /**
    * Returns the space between children along this Flex's orientation.
+   * <p>
+   * The default is {@code 0}.
    *
    * @return the spacing
    */
@@ -567,6 +581,8 @@ public class Flex extends Region {
 
   /**
    * The amount of space between each child, along this Flex's orientation.
+   * <p>
+   * The default value is {@code 0}.
    *
    * @return the amount of space between each child, along this Flex's orientation
    */
@@ -602,6 +618,8 @@ public class Flex extends Region {
 
   /**
    * Returns the overall alignment of children within this Flex.
+   * <p>
+   * The default is {@link Pos#TOP_LEFT}.
    *
    * @return the alignment, never {@code null}
    */
@@ -617,6 +635,8 @@ public class Flex extends Region {
 
   /**
    * The overall alignment of children within the Flex's width and height.
+   * <p>
+   * The default value is {@link Pos#TOP_LEFT}.
    *
    * @return the overall alignment of children within the Flex's width and height
    */

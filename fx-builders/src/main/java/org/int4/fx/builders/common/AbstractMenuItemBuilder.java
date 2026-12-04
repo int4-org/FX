@@ -42,6 +42,9 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Adds the given style classes to the menu item.
+   * <p>
+   * By default, only the item's standard JavaFX style classes are present,
+   * plus any style classes supplied to the builder factory.
    *
    * @param styleClasses the style classes, cannot be {@code null} but can be empty
    * @return the fluent builder, never {@code null}
@@ -58,7 +61,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
    * Adds a style class provided by an observable value.
    * <p>
    * Whenever the observable value changes, the previously applied style class
-   * is removed and the new one is added.
+   * is removed and the new one is added. By default no style provider is
+   * attached.
    *
    * @param styleProvider an observable value providing a style class, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -89,6 +93,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets the identifier of the menu item.
+   * <p>
+   * The default is {@code null}.
    *
    * @param id the identifier, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -110,6 +116,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets whether the menu item is disabled.
+   * <p>
+   * The default is {@code false}.
    *
    * @param disable whether to disable the menu item
    * @return the fluent builder, never {@code null}
@@ -121,6 +129,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Binds the disabled state of the menu item to an observable value.
+   * <p>
+   * By default the disabled state is not bound.
    *
    * @param when an observable condition controlling the disabled state, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -136,6 +146,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
   /**
    * Binds the disabled state of the menu item to the negation of an observable
    * value.
+   * <p>
+   * By default the disabled state is not bound.
    *
    * @param when an observable condition controlling the enabled state, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -150,6 +162,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets whether the menu item is visible.
+   * <p>
+   * The default is {@code true}.
    *
    * @param visible whether the menu item is visible
    * @return the fluent builder, never {@code null}
@@ -161,6 +175,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Binds the visibility of the menu item to an observable value.
+   * <p>
+   * By default the visibility is not bound.
    *
    * @param when an observable condition controlling visibility, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -175,6 +191,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets the text of the menu item.
+   * <p>
+   * The default is an empty string.
    *
    * @param text the text, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -186,6 +204,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets the action handler of the menu item.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -200,6 +220,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets the graphic of the menu item.
+   * <p>
+   * The default is {@code null}.
    *
    * @param graphic the graphic node, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -228,6 +250,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets the accelerator of the menu item.
+   * <p>
+   * The default is {@code null}.
    *
    * @param accelerator the accelerator, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -239,6 +263,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets whether the menu item text should parse mnemonic markers.
+   * <p>
+   * The default is {@code true}.
    *
    * @param mnemonicParsing whether to parse mnemonics
    * @return the fluent builder, never {@code null}
@@ -250,6 +276,8 @@ public abstract class AbstractMenuItemBuilder<M extends MenuItem, B extends Abst
 
   /**
    * Sets user data associated with the menu item.
+   * <p>
+   * The default is {@code null}.
    *
    * @param userData user data, can be {@code null}
    * @return the fluent builder, never {@code null}

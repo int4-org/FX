@@ -41,6 +41,8 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
 
   /**
    * Sets the number of visible rows in the combo box popup.
+   * <p>
+   * The default is {@code 10}.
    *
    * @param count the number of rows to show
    * @return the fluent builder, never {@code null}
@@ -218,6 +220,8 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
 
     /**
      * Binds the selected value bidirectionally to a property.
+     * <p>
+     * By default the value property is not bound.
      *
      * @param property the property to bind to, cannot be {@code null}
      * @return the fluent builder, never {@code null}
@@ -230,6 +234,8 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
 
     /**
      * Sets the items from a fixed list.
+     * <p>
+     * By default the combo box has no items.
      *
      * @param items the items to set, cannot be {@code null} but can be empty
      * @return the fluent builder, never {@code null}
@@ -262,6 +268,8 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
      * In most cases this method is used with a
      * {@link org.int4.fx.values.model.ChoiceModel}, but any
      * {@link WritableModel} providing an {@link org.int4.fx.values.domain.IndexedView} is supported.
+     * <p>
+     * By default no model is linked.
      *
      * @param model the value model backing this control; cannot be {@code null}
      * @return the fluent builder, never {@code null}
@@ -276,6 +284,8 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
 
     /**
      * Sets the cell factory used to create cells for the combo box popup.
+     * <p>
+     * By default the JavaFX default cell factory is used.
      *
      * @param cellFactory a supplier creating new {@link ListCell} instances, cannot be {@code null}
      * @return the fluent builder, never {@code null}
@@ -288,6 +298,9 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
 
     /**
      * Sets the button cell used to render the selected item.
+     * <p>
+     * The default is {@code null}, which lets the combo box use the cell
+     * factory.
      *
      * @param cell the button cell
      * @return the fluent builder, never {@code null}
@@ -301,6 +314,7 @@ public abstract class ComboBoxBuilder<C extends ComboBox<?>, B extends ComboBoxB
      * Sets a comparator used to sort items.
      * <p>
      * When specified, item lists are wrapped in a {@link javafx.collections.transformation.SortedList}.
+     * By default items are not sorted.
      *
      * @param comparator the comparator to use
      * @return the fluent builder, never {@code null}

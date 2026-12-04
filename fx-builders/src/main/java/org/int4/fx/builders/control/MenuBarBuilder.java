@@ -33,6 +33,8 @@ public final class MenuBarBuilder extends AbstractControlBuilder<MenuBar, MenuBa
    * Values are resolved when the menu bar is built; a value that cannot be
    * resolved to a menu causes the build to fail with an
    * {@link IllegalArgumentException}.
+   * <p>
+   * By default the menu bar has no menus.
    *
    * @param menus the values to add, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -72,6 +74,8 @@ public final class MenuBarBuilder extends AbstractControlBuilder<MenuBar, MenuBa
 
   /**
    * Sets whether the menu bar should use the system menu bar when possible.
+   * <p>
+   * The default is {@code false}.
    *
    * @param useSystemMenuBar whether to use the system menu bar
    * @return the fluent builder, never {@code null}

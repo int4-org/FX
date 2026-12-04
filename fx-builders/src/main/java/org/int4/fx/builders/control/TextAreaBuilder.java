@@ -19,6 +19,8 @@ public final class TextAreaBuilder extends AbstractTextInputControlBuilder<TextA
 
   /**
    * Enables text wrapping for the text area.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see TextArea#setWrapText(boolean)

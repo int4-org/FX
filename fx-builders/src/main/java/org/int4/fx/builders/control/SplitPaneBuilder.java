@@ -24,6 +24,8 @@ public final class SplitPaneBuilder extends AbstractControlBuilder<SplitPane, Sp
 
   /**
    * Sets the divider positions of the split pane.
+   * <p>
+   * By default no explicit divider positions are set.
    *
    * @param positions the divider positions
    * @return the fluent builder, never {@code null}
@@ -57,6 +59,8 @@ public final class SplitPaneBuilder extends AbstractControlBuilder<SplitPane, Sp
 
   /**
    * Sets the orientation of the split pane.
+   * <p>
+   * The default is {@link Orientation#HORIZONTAL}.
    *
    * @param orientation the orientation
    * @return the fluent builder, never {@code null}
@@ -68,6 +72,8 @@ public final class SplitPaneBuilder extends AbstractControlBuilder<SplitPane, Sp
 
   /**
    * Configures the split pane with the given nodes.
+   * <p>
+   * By default the split pane has no items.
    *
    * @param nodes the nodes or other supported objects to add, with {@code null} elements
    *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}

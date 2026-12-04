@@ -32,6 +32,7 @@ public abstract class AbstractLabeledBuilder<C extends Labeled, B extends Abstra
    * Sets the text of the label.
    * <p>
    * Any object is accepted, and provided to the active {@link TextStrategy}.
+   * The default is an empty string.
    *
    * @param text the label text
    * @return the fluent builder, never {@code null}
@@ -43,6 +44,8 @@ public abstract class AbstractLabeledBuilder<C extends Labeled, B extends Abstra
 
   /**
    * Binds the text of the label to the given observable value.
+   * <p>
+   * By default the text property is not bound.
    *
    * @param value the observable text value, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -54,6 +57,8 @@ public abstract class AbstractLabeledBuilder<C extends Labeled, B extends Abstra
 
   /**
    * Enables text wrapping on the label.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see Labeled#setWrapText(boolean)
@@ -64,6 +69,8 @@ public abstract class AbstractLabeledBuilder<C extends Labeled, B extends Abstra
 
   /**
    * Sets the graphic of the label.
+   * <p>
+   * The default is {@code null}.
    *
    * @param graphic a graphic node or other supported object, cannot be {@code null}
    * @return the fluent builder, never {@code null}

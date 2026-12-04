@@ -28,6 +28,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Configures the flow pane with the given nodes.
+   * <p>
+   * By default the flow pane has no children.
    *
    * @param nodes the nodes or other supported objects to add, with {@code null} elements
    *   passed to the active strategy; the base strategy skips them; the array cannot be {@code null}
@@ -58,6 +60,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the flow pane orientation.
+   * <p>
+   * The default is {@link Orientation#HORIZONTAL}.
    *
    * @param orientation the orientation, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -72,6 +76,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the horizontal gap between nodes.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param gap the horizontal gap
    * @return the fluent builder, never {@code null}
@@ -83,6 +89,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the vertical gap between nodes.
+   * <p>
+   * The default is {@code 0}.
    *
    * @param gap the vertical gap
    * @return the fluent builder, never {@code null}
@@ -94,6 +102,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets both the horizontal and vertical gaps between nodes.
+   * <p>
+   * The default for both is {@code 0}.
    *
    * @param gap the horizontal and vertical gap
    * @return the fluent builder, never {@code null}
@@ -106,6 +116,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the overall content alignment.
+   * <p>
+   * The default is {@link Pos#TOP_LEFT}.
    *
    * @param alignment the alignment, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -120,6 +132,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the preferred wrap length.
+   * <p>
+   * The default is {@code 400}.
    *
    * @param length the preferred wrap length
    * @return the fluent builder, never {@code null}
@@ -131,6 +145,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the horizontal alignment of nodes within each column.
+   * <p>
+   * The default is {@link HPos#LEFT}.
    *
    * @param alignment the column alignment, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -145,6 +161,8 @@ public final class FlowPaneBuilder extends AbstractPaneBuilder<FlowPane, FlowPan
 
   /**
    * Sets the vertical alignment of nodes within each row.
+   * <p>
+   * The default is {@link VPos#CENTER}.
    *
    * @param alignment the row alignment, cannot be {@code null}
    * @return the fluent builder, never {@code null}

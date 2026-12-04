@@ -34,6 +34,7 @@ public abstract class AbstractComboBoxBaseBuilder<C extends ComboBoxBase<?>, B e
    * Sets the prompt text displayed when nothing is selected.
    * <p>
    * Any object is accepted, and provided to the active {@link TextStrategy}.
+   * The default is {@code null}.
    *
    * @param text the prompt text
    * @return the fluent builder, never {@code null}
@@ -45,6 +46,8 @@ public abstract class AbstractComboBoxBaseBuilder<C extends ComboBoxBase<?>, B e
 
   /**
    * Sets the action handler invoked when the selected color changes.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}

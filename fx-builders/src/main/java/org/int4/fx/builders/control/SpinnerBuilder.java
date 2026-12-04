@@ -48,6 +48,8 @@ public abstract class SpinnerBuilder<C extends Spinner<?>, B extends SpinnerBuil
 
   /**
    * Enables editing of the spinner value via its text editor.
+   * <p>
+   * The default is {@code false}.
    *
    * @return the fluent builder, never {@code null}
    * @see Spinner#setEditable(boolean)
@@ -94,6 +96,8 @@ public abstract class SpinnerBuilder<C extends Spinner<?>, B extends SpinnerBuil
     /**
      * Binds an integer spinner to the given property using a default step size of {@code 1}.
      * <p>
+     * By default no property is bound.
+     * <p>
      * This method establishes the concrete type of the builder.
      *
      * @param property the property to bind to, cannot be {@code null}
@@ -110,6 +114,8 @@ public abstract class SpinnerBuilder<C extends Spinner<?>, B extends SpinnerBuil
 
     /**
      * Binds an integer spinner to the given property.
+     * <p>
+     * By default no property is bound.
      * <p>
      * This method establishes the concrete type of the builder.
      *
@@ -186,6 +192,8 @@ public abstract class SpinnerBuilder<C extends Spinner<?>, B extends SpinnerBuil
 
     /**
      * Binds an integer spinner to an {@link IntegerModel}.
+     * <p>
+     * By default no model is linked.
      * <p>
      * This method establishes the concrete type of the builder.
      *

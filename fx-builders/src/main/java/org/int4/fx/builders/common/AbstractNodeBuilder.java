@@ -60,7 +60,7 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
    * {@link BuildStrategy strategies} to be overridden.
    * <p>
    * If {@code context} is {@code null}, the parent context during building is
-   * used.
+   * used. This is also the default when no context is set on this builder.
    *
    * @param context a build context, can be {@code null}
    * @return the fluent builder, never {@code null}
@@ -146,6 +146,9 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Adds the given style classes to the resulting node.
+   * <p>
+   * By default, only the node's standard JavaFX style classes are present,
+   * plus any style classes supplied to the builder factory.
    *
    * @param styleClasses the style classes, cannot be {@code null} but can be empty
    * @return the fluent builder, never {@code null}
@@ -161,7 +164,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
    * Adds the given style provider to provide styles to the resulting node.
    * <p>
    * Whenever the observable value changes, the previously applied style
-   * (if any) is removed and the new one is added.
+   * (if any) is removed and the new one is added. By default no style provider
+   * is attached.
    *
    * @param styleProvider an observable value providing a style name, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -192,6 +196,7 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
    * Sets the accessible text of the node.
    * <p>
    * Any object is accepted, and provided to the active {@link TextStrategy}.
+   * The default is {@code null}.
    *
    * @param text the accessible text to set, may be {@code null}
    * @return the fluent builder, never {@code null}
@@ -205,6 +210,7 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
    * Sets the accessible help text of the node.
    * <p>
    * Any object is accepted, and provided to the active {@link TextStrategy}.
+   * The default is {@code null}.
    *
    * @param text the accessible text to set, may be {@code null}
    * @return the fluent builder, never {@code null}
@@ -227,6 +233,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#mouseTransparentProperty()} on the resulting node.
+   * <p>
+   * The default is {@code false}.
    *
    * @param mouseTransparent the new value for {@link Node#mouseTransparentProperty()}
    * @return the fluent builder, never {@code null}
@@ -260,6 +268,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#pickOnBoundsProperty()} on the resulting node.
+   * <p>
+   * The default is {@code false}.
    *
    * @param pickOnBounds whether the node should receive mouse events
    *   based on its bounds rather than its visible pixels
@@ -282,6 +292,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#disableProperty()} on the resulting node.
+   * <p>
+   * The default is {@code false}.
    *
    * @param disable whether the node should be disabled
    * @return the fluent builder, never {@code null}
@@ -294,8 +306,9 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
   /**
    * Enables the node while the given condition is {@code true}.
    * <p>
-   * This is a convenience method that binds disablement to the
-   * negation of the given observable.
+   * This is a convenience method that binds the disabled state to the
+   * negation of the given observable. By default the disabled state is
+   * not bound.
    *
    * @param when an observable condition controlling enablement
    * @return the fluent builder, never {@code null}
@@ -308,8 +321,10 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Binds {@link Node#disableProperty()} to the given observable.
+   * <p>
+   * By default the disabled state is not bound.
    *
-   * @param when an observable condition controlling disablement, cannot be {@code null}
+   * @param when an observable condition controlling the disabled state, cannot be {@code null}
    * @return the fluent builder, never {@code null}
    * @throws NullPointerException if {@code when} is {@code null}
    * @see Node#disableProperty()
@@ -322,6 +337,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onMouseEnteredProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -351,6 +368,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onMouseExitedProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -380,6 +399,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onMouseClickedProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -409,6 +430,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onMousePressedProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -438,6 +461,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onMouseReleasedProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -467,6 +492,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#onScrollProperty()} on the resulting node.
+   * <p>
+   * By default no handler is installed.
    *
    * @param eventHandler the event handler to set, cannot be {@code null}
    * @return the fluent builder, never {@code null}
@@ -496,6 +523,8 @@ public abstract class AbstractNodeBuilder<N extends Node, B extends AbstractNode
 
   /**
    * Sets {@link Node#idProperty()} of the resulting node.
+   * <p>
+   * The default is {@code null}.
    *
    * @param id the node id, can be {@code null}
    * @return the fluent builder, never {@code null}
