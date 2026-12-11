@@ -137,6 +137,41 @@ while domain changes are applied when the menu is next hidden or shown.
 
 > A complete runnable demo is available in the fx-samples module as MenuSampleApplication.java.
 
+## Image Sources and Image Regions
+
+The `fx-controls` module provides layout friendly alternatives to `ImageView`:
+
+* `ImageRegion` displays a plain `Image`. Images that are still loading are shown once fully loaded, and failed images leave the region empty. The region updates its preferred size from the image dimensions and preserves the aspect ratio by default.
+* `ImageSourceRegion` displays an `ImageSource`, reports the source's intrinsic size before any pixels are available, and loads or decodes through an image cache. It publishes `loading` and `failed` pseudo-classes and cross-fades when a source is replaced by an update of the same family.
+
+Sources are created through the static factory methods on `ImageSource`:
+
+```java
+ImageKey key = new ImageKey("preview", "batch:1", 0);
+ImageSource placeholder = ImageSource.placeholder(key, "preview-family", 800, 600);
+ImageSource progress = ImageSource.fromBytes(
+    new ImageKey("preview", "batch:1", 1), "preview-family", 800, 600, pngBytes
+);
+```
+
+A new `ImageKey` (or revision) gives a source a new cache identity. Sources with the same family and size are treated as updates, so the region cross-fades from the old image to the new one:
+
+```java
+ImageSourceRegion preview = ImageSourceRegion.of("preview")
+    .source(placeholder)
+    .build();
+
+preview.setSource(progress);
+```
+
+Plain images use the same builder style:
+
+```java
+ImageRegion thumbnail = ImageRegion.of("thumbnail")
+    .image(image)
+    .build();
+```
+
 ## Flex Layout
 
 The `fx-layout` module provides `Flex`, a row/column container whose orientation can be changed at runtime. It supports `Priority.ALWAYS` growth, spacing, and alignment.
