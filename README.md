@@ -24,7 +24,7 @@ The standard builder factory is `CoreFX.FX`; import it statically:
 import static org.int4.fx.builders.CoreFX.FX;
 ```
 
-The examples below assume this import. Applications can extend `CoreFX` with additional default builder methods and expose their own `FX` field; import that field instead to use the extended builder vocabulary. For narrower imports, use `Controls.CONTROLS`, `Panes.PANES`, or `Shapes.SHAPES` instead.
+The examples below assume this import. Applications can extend `CoreFX` with additional default builder methods and expose their own `FX` field; import that field instead to use the extended builder vocabulary. The `fx-controls` module ships such an extension: `FullFX.FX` combines `CoreFX` with the extra controls, and `Extras.EXTRAS` exposes only the extra-control builders. For narrower imports, use `Controls.CONTROLS`, `Panes.PANES`, or `Shapes.SHAPES` instead.
 
 Example:
 
