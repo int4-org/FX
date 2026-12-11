@@ -144,6 +144,8 @@ The `fx-controls` module provides layout friendly alternatives to `ImageView`:
 * `ImageRegion` displays a plain `Image`. Images that are still loading are shown once fully loaded, and failed images leave the region empty. The region updates its preferred size from the image dimensions and preserves the aspect ratio by default.
 * `ImageSourceRegion` displays an `ImageSource`, reports the source's intrinsic size before any pixels are available, and loads or decodes through an image cache. It publishes `loading` and `failed` pseudo-classes and cross-fades when a source is replaced by an update of the same family.
 
+Both regions support the `-fx-preserve-ratio`, `-fx-fade-in-duration`, and `-fx-cross-fade-duration` CSS properties (durations accept `s` or `ms`; use `0ms` to disable a fade).
+
 Sources are created through the static factory methods on `ImageSource`:
 
 ```java

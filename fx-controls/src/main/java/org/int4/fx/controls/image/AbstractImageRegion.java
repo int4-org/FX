@@ -1,5 +1,7 @@
 package org.int4.fx.controls.image;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import javafx.animation.Interpolator;
@@ -10,8 +12,16 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
-import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.css.CssMetaData;
+import javafx.css.SimpleStyleableBooleanProperty;
+import javafx.css.SimpleStyleableObjectProperty;
+import javafx.css.Styleable;
+import javafx.css.StyleableBooleanProperty;
+import javafx.css.StyleableObjectProperty;
+import javafx.css.StyleableProperty;
+import javafx.css.converter.BooleanConverter;
+import javafx.css.converter.DurationConverter;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.Node;
@@ -30,16 +40,74 @@ import org.int4.fx.controls.image.source.ImageSource;
  * This class owns the image layers and their layout. It does not know where the
  * image comes from; concrete subclasses provide either a direct {@link Image} or
  * an {@link ImageSource}.
+ * <h2>CSS</h2>
+ * The following CSS properties are supported:
+ * <ul>
+ *   <li>{@code -fx-preserve-ratio} (boolean, default {@code true})</li>
+ *   <li>{@code -fx-fade-in-duration} (duration, default {@code 200ms}; use {@code 0ms} to disable)</li>
+ *   <li>{@code -fx-cross-fade-duration} (duration, default {@code 200ms}; use {@code 0ms} to disable)</li>
+ * </ul>
  */
 public abstract class AbstractImageRegion extends Region {
   private static final Duration DEFAULT_TRANSITION_DURATION = Duration.millis(200);
 
+  private static final CssMetaData<AbstractImageRegion, Boolean> PRESERVE_RATIO =
+    new CssMetaData<>("-fx-preserve-ratio", BooleanConverter.getInstance(), true) {
+      @Override
+      public boolean isSettable(AbstractImageRegion node) {
+        return !node.preserveRatio.isBound();
+      }
+
+      @Override
+      public StyleableProperty<Boolean> getStyleableProperty(AbstractImageRegion node) {
+        return node.preserveRatio;
+      }
+    };
+
+  private static final CssMetaData<AbstractImageRegion, Duration> FADE_IN_DURATION =
+    new CssMetaData<>("-fx-fade-in-duration", DurationConverter.getInstance(), DEFAULT_TRANSITION_DURATION) {
+      @Override
+      public boolean isSettable(AbstractImageRegion node) {
+        return !node.fadeInDuration.isBound();
+      }
+
+      @Override
+      public StyleableProperty<Duration> getStyleableProperty(AbstractImageRegion node) {
+        return node.fadeInDuration;
+      }
+    };
+
+  private static final CssMetaData<AbstractImageRegion, Duration> CROSS_FADE_DURATION =
+    new CssMetaData<>("-fx-cross-fade-duration", DurationConverter.getInstance(), DEFAULT_TRANSITION_DURATION) {
+      @Override
+      public boolean isSettable(AbstractImageRegion node) {
+        return !node.crossFadeDuration.isBound();
+      }
+
+      @Override
+      public StyleableProperty<Duration> getStyleableProperty(AbstractImageRegion node) {
+        return node.crossFadeDuration;
+      }
+    };
+
+  private static final List<CssMetaData<? extends Styleable, ?>> STYLEABLES;
+
+  static {
+    List<CssMetaData<? extends Styleable, ?>> styleables = new ArrayList<>(Region.getClassCssMetaData());
+
+    styleables.add(PRESERVE_RATIO);
+    styleables.add(FADE_IN_DURATION);
+    styleables.add(CROSS_FADE_DURATION);
+
+    STYLEABLES = List.copyOf(styleables);
+  }
+
   private final ReadOnlyObjectWrapper<Image> image = new ReadOnlyObjectWrapper<>(this, "image");
   private final ReadOnlyObjectWrapper<ImageSize> preferredSize = new ReadOnlyObjectWrapper<>(this, "preferredSize");
-  private final BooleanProperty preserveRatio = new SimpleBooleanProperty(this, "preserveRatio", true);
+  private final StyleableBooleanProperty preserveRatio = new SimpleStyleableBooleanProperty(PRESERVE_RATIO, this, "preserveRatio", true);
   private final ObjectProperty<Orientation> contentBias = new SimpleObjectProperty<>(this, "contentBias", Orientation.HORIZONTAL);
-  private final ObjectProperty<Duration> fadeInDuration = new SimpleObjectProperty<>(this, "fadeInDuration", DEFAULT_TRANSITION_DURATION);
-  private final ObjectProperty<Duration> crossFadeDuration = new SimpleObjectProperty<>(this, "crossFadeDuration", DEFAULT_TRANSITION_DURATION);
+  private final StyleableObjectProperty<Duration> fadeInDuration = new SimpleStyleableObjectProperty<>(FADE_IN_DURATION, this, "fadeInDuration", DEFAULT_TRANSITION_DURATION);
+  private final StyleableObjectProperty<Duration> crossFadeDuration = new SimpleStyleableObjectProperty<>(CROSS_FADE_DURATION, this, "crossFadeDuration", DEFAULT_TRANSITION_DURATION);
 
   private final ImageView imageView = new ImageView();
   private final ImageView transitionImageView = new ImageView();
@@ -229,6 +297,20 @@ public abstract class AbstractImageRegion extends Region {
    */
   public final void setCrossFadeDuration(Duration crossFadeDuration) {
     this.crossFadeDuration.set(crossFadeDuration);
+  }
+
+  @Override
+  public List<CssMetaData<? extends Styleable, ?>> getCssMetaData() {
+    return getClassCssMetaData();
+  }
+
+  /**
+   * Returns the CSS metadata associated with this class.
+   *
+   * @return the CSS metadata, never {@code null}
+   */
+  public static List<CssMetaData<? extends Styleable, ?>> getClassCssMetaData() {
+    return STYLEABLES;
   }
 
   /**
