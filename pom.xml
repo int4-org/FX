@@ -214,7 +214,7 @@
         </dependencies>
 
         <configuration>
-          <configLocation>${maven.multiModuleProjectDirectory}/checkstyle.xml</configLocation>
+          <configLocation>checkstyle.xml</configLocation>
           <violationSeverity>warning</violationSeverity>
 
           <!-- resources are covered by <includes> below; leaving this on makes
